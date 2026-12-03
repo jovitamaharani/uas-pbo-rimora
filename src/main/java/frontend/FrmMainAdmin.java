@@ -12,6 +12,7 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     private frontend.FrmRole frmRole;
     private frontend.FrmUser frmUser;
     private frontend.FrmJurnalActivity1 frmJurnal;
+    private frontend.FrmRingkasan frmRingkasan;
 
     private final java.util.List<javax.swing.JButton> sidebarButtons = new java.util.ArrayList<>();
     private final java.awt.Color sidebarBg = new java.awt.Color(248, 250, 252);
@@ -401,8 +402,8 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_btnRuangActionPerformed
 
     private void btnRingkasanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRingkasanActionPerformed
+        contentLayout.show(pnlContent, "RINGKASAN");
         setActiveSidebarButton(btnRingkasan);
-        showUnassignedModuleInfo("Ringkasan");
     }//GEN-LAST:event_btnRingkasanActionPerformed
 
     private void btnJurnalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJurnalActionPerformed
@@ -498,6 +499,9 @@ public class FrmMainAdmin extends javax.swing.JFrame {
 
         frmJurnal = new frontend.FrmJurnalActivity1();
         pnlContent.add(frmJurnal, "JURNAL");
+
+        frmRingkasan = new frontend.FrmRingkasan();
+        pnlContent.add(frmRingkasan, "RINGKASAN");
 
         // tambahkan navigasi halaman lain disini
         initSidebarButtons(

@@ -198,6 +198,68 @@ public class ReportRepository {
         return list;
     }
 
+    // Menghitung seluruh jurnal aktivitas
+    public int countReports() throws SQLException {
+
+        String sql = "SELECT COUNT(*) FROM reports";
+
+        try (Connection conn = DBHelper.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        }
+
+        return 0;
+    }
+
+    // Menghitung total mahasiswa hadir
+    public int countStudentAttendance() throws SQLException {
+
+        String sql = "SELECT COALESCE(SUM(student_attendance), 0) FROM reports";
+
+        try (Connection conn = DBHelper.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        }
+
+        return 0;
+    }
+
+    // Menghitung total jurnal dengan status dosen hadir
+    public int countLecturerPresent() throws SQLException {
+
+        String sql = "SELECT COUNT(*) FROM reports "
+                + "WHERE LOWER(lecturer_attendance) = 'hadir'";
+
+        try (Connection conn = DBHelper.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        }
+
+        return 0;
+    }
+
+// Menghitung total jurnal dengan status dosen tidak hadir
+    public int countLecturerAbsent() throws SQLException {
+
+        String sql = "SELECT COUNT(*) FROM reports "
+                + "WHERE LOWER(lecturer_attendance) = 'tidak hadir'";
+
+        try (Connection conn = DBHelper.getConnection(); PreparedStatement stmt = conn.prepareStatement(sql); ResultSet rs = stmt.executeQuery()) {
+
+            if (rs.next()) {
+                return rs.getInt(1);
+            }
+        }
+
+        return 0;
+    }
+
     // Mengambil jurnal berdasarkan kata kunci
     public List<Report> searchReports(String keyword)
             throws SQLException {
