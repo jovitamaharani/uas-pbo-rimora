@@ -25,6 +25,6 @@
     <properties>
         <project.build.sourceEncoding>UTF-8</project.build.sourceEncoding>
         <maven.compiler.release>26</maven.compiler.release>
-        <exec.mainClass>id.ac.polinema.tugas.akhir.TugasAkhir</exec.mainClass>
+        <exec.mainClass>frontend.FrmMainAdmin</exec.mainClass>
     </properties>
 </project>
