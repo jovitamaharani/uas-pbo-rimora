@@ -417,13 +417,44 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_btnJadwalActionPerformed
 
     private void btnPeminjamanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeminjamanActionPerformed
+        frontend.FrmRiwayatPeminjaman panel = null;
+        for (java.awt.Component c : pnlContent.getComponents()) {
+            if (c instanceof frontend.FrmRiwayatPeminjaman p) {
+                panel = p;
+                break;
+            }
+        }
+        if (panel == null) {
+            panel = new frontend.FrmRiwayatPeminjaman();
+            pnlContent.add(panel, "RIWAYAT_PEMINJAMAN");
+        } else {
+            panel.muatFilterRuang();
+            panel.tampilkanData();
+        }
+        contentLayout.show(pnlContent, "RIWAYAT_PEMINJAMAN");
         setActiveSidebarButton(btnPeminjaman);
-        showUnassignedModuleInfo("Riwayat Peminjaman");
+        pnlContent.revalidate();
+        pnlContent.repaint();
     }//GEN-LAST:event_btnPeminjamanActionPerformed
 
     private void btnRuangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRuangActionPerformed
+        frontend.FrmRoom panel = null;
+        for (java.awt.Component c : pnlContent.getComponents()) {
+            if (c instanceof frontend.FrmRoom r) {
+                panel = r;
+                break;
+            }
+        }
+        if (panel == null) {
+            panel = new frontend.FrmRoom();
+            pnlContent.add(panel, "RUANG");
+        } else {
+            panel.tampilkanData();
+        }
+        contentLayout.show(pnlContent, "RUANG");
         setActiveSidebarButton(btnRuang);
-        showUnassignedModuleInfo("Daftar Ruang Kelas");
+        pnlContent.revalidate();
+        pnlContent.repaint();
     }//GEN-LAST:event_btnRuangActionPerformed
 
     private void btnRingkasanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRingkasanActionPerformed
