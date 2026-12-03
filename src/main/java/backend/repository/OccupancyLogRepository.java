@@ -39,14 +39,17 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
     }
 
     private static final String BASE_SELECT = """
-            SELECT id, room_id, room, user_id, user_name, schedule_id, booking_id,
-                   course, classroom, purpose, start_time, end_time, is_ongoing, created_at
-            FROM vw_occupancy_logs
+            SELECT o.id, o.room_id, v.room, o.user_id, v.user_name, o.schedule_id, o.booking_id,
+                   v.course, v.classroom, v.purpose, o.start_time, o.end_time,
+                   v.start_time AS display_start_time, v.end_time AS display_end_time,
+                   v.is_ongoing, o.created_at
+            FROM occupancy_logs o
+            JOIN vw_occupancy_logs v ON v.id = o.id
             """;
 
     @Override
     public List<OccupancyLog> findAll() throws SQLException {
-        String sql = BASE_SELECT + " ORDER BY start_time DESC, created_at DESC";
+        String sql = BASE_SELECT + " ORDER BY o.start_time DESC, o.created_at DESC";
         List<OccupancyLog> list = new ArrayList<>();
 
         try (Connection conn = DBHelper.getConnection();
@@ -62,7 +65,7 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
 
     @Override
     public Optional<OccupancyLog> findById(UUID id) throws SQLException {
-        String sql = BASE_SELECT + " WHERE id = ?";
+        String sql = BASE_SELECT + " WHERE o.id = ?";
 
         try (Connection conn = DBHelper.getConnection();
                 PreparedStatement stmt = conn.prepareStatement(sql)) {
@@ -78,26 +81,48 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
     }
 
     public List<OccupancyLog> search(String keyword) throws SQLException {
-        if (keyword == null || keyword.isBlank()) {
-            return findAll();
+        return search(keyword, null, null);
+    }
+
+    public List<OccupancyLog> search(String keyword, String roomName, String status) throws SQLException {
+        StringBuilder sql = new StringBuilder(BASE_SELECT).append(" WHERE 1=1");
+        List<Object> params = new ArrayList<>();
+
+        if (keyword != null && !keyword.isBlank()) {
+            sql.append("""
+                     AND (v.room ILIKE ?
+                      OR v.user_name ILIKE ?
+                      OR COALESCE(v.classroom, '') ILIKE ?
+                      OR COALESCE(v.course, '') ILIKE ?
+                      OR COALESCE(v.purpose, '') ILIKE ?)
+                    """);
+            String pattern = "%" + keyword.trim() + "%";
+            for (int i = 0; i < 5; i++) {
+                params.add(pattern);
+            }
         }
 
-        String sql = BASE_SELECT + """
-                 WHERE room ILIKE ?
-                    OR user_name ILIKE ?
-                    OR COALESCE(classroom, '') ILIKE ?
-                    OR COALESCE(course, '') ILIKE ?
-                    OR COALESCE(purpose, '') ILIKE ?
-                 ORDER BY start_time DESC, created_at DESC
-                """;
+        if (roomName != null && !roomName.isBlank() && !"Semua Ruang".equalsIgnoreCase(roomName.trim())) {
+            sql.append(" AND v.room = ?");
+            params.add(roomName.trim());
+        }
+
+        if (status != null && !status.isBlank() && !"Semua Status".equalsIgnoreCase(status.trim())) {
+            if ("Terpakai".equalsIgnoreCase(status.trim())) {
+                sql.append(" AND v.is_ongoing = TRUE");
+            } else if ("Selesai".equalsIgnoreCase(status.trim())) {
+                sql.append(" AND v.is_ongoing = FALSE");
+            }
+        }
+
+        sql.append(" ORDER BY o.start_time DESC, o.created_at DESC");
+
         List<OccupancyLog> list = new ArrayList<>();
-        String pattern = "%" + keyword.trim() + "%";
-
         try (Connection conn = DBHelper.getConnection();
-                PreparedStatement stmt = conn.prepareStatement(sql)) {
+                PreparedStatement stmt = conn.prepareStatement(sql.toString())) {
 
-            for (int i = 1; i <= 5; i++) {
-                stmt.setString(i, pattern);
+            for (int i = 0; i < params.size(); i++) {
+                stmt.setObject(i + 1, params.get(i));
             }
             try (ResultSet rs = stmt.executeQuery()) {
                 while (rs.next()) {
@@ -106,6 +131,19 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
             }
         }
         return list;
+    }
+
+    public List<String> findRoomNames() throws SQLException {
+        String sql = "SELECT name FROM rooms ORDER BY name ASC";
+        List<String> names = new ArrayList<>();
+        try (Connection conn = DBHelper.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql);
+                ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                names.add(rs.getString("name"));
+            }
+        }
+        return names;
     }
 
     @Override
@@ -278,6 +316,12 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
 
         Timestamp createdTs = rs.getTimestamp("created_at");
         log.setCreatedAt(createdTs != null ? createdTs.toLocalDateTime() : null);
+
+        Timestamp displayStartTs = rs.getTimestamp("display_start_time");
+        log.setDisplayStartTime(displayStartTs != null ? displayStartTs.toLocalDateTime() : null);
+
+        Timestamp displayEndTs = rs.getTimestamp("display_end_time");
+        log.setDisplayEndTime(displayEndTs != null ? displayEndTs.toLocalDateTime() : null);
 
         log.setRoomName(rs.getString("room"));
         log.setUserName(rs.getString("user_name"));
