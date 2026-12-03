@@ -22,6 +22,8 @@ public class OccupancyLog {
     private String classroom;
     private String course;
     private String purpose;
+    private LocalDateTime displayStartTime;
+    private LocalDateTime displayEndTime;
     private boolean ongoing;
 
     public OccupancyLog() {
@@ -131,6 +133,22 @@ public class OccupancyLog {
         this.purpose = purpose;
     }
 
+    public LocalDateTime getDisplayStartTime() {
+        return displayStartTime;
+    }
+
+    public void setDisplayStartTime(LocalDateTime displayStartTime) {
+        this.displayStartTime = displayStartTime;
+    }
+
+    public LocalDateTime getDisplayEndTime() {
+        return displayEndTime;
+    }
+
+    public void setDisplayEndTime(LocalDateTime displayEndTime) {
+        this.displayEndTime = displayEndTime;
+    }
+
     public boolean isOngoing() {
         return ongoing;
     }
@@ -140,11 +158,13 @@ public class OccupancyLog {
     }
 
     public String getWaktuPengajuan() {
-        if (startTime == null) {
+        LocalDateTime st = displayStartTime != null ? displayStartTime : startTime;
+        LocalDateTime et = displayEndTime != null ? displayEndTime : endTime;
+        if (st == null) {
             return "-";
         }
-        String start = startTime.format(TIME_FMT);
-        String end = endTime != null ? endTime.format(TIME_FMT) : "Sekarang";
+        String start = st.format(TIME_FMT);
+        String end = et != null ? et.format(TIME_FMT) : "Sekarang";
         return start + " - " + end;
     }
 
@@ -166,6 +186,6 @@ public class OccupancyLog {
     }
 
     public String getStatusDisplay() {
-        return endTime == null ? "Terpakai" : "Selesai";
+        return ongoing ? "Terpakai" : "Selesai";
     }
 }
