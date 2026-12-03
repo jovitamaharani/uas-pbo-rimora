@@ -11,6 +11,9 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     private javax.swing.JPanel pnlDashboard;
     private frontend.FrmRole frmRole;
     private frontend.FrmUser frmUser;
+    private frontend.FrmDosen frmDosen;
+    private frontend.FrmMataKuliah frmMataKuliah;
+    private frontend.FrmAcademicYear frmAcademicYear;
 
     private final java.util.List<javax.swing.JButton> sidebarButtons = new java.util.ArrayList<>();
     private final java.awt.Color sidebarBg = new java.awt.Color(248, 250, 252);
@@ -365,18 +368,42 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_btnUserActionPerformed
 
     private void btnDosenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDosenActionPerformed
-        setActiveSidebarButton(btnDosen);
-        showUnassignedModuleInfo("Daftar Dosen");
+        if (frmDosen != null) {
+            frmDosen.loadLecturers();
+            contentLayout.show(pnlContent, "DOSEN");
+            setActiveSidebarButton(btnDosen);
+            pnlContent.revalidate();
+            pnlContent.repaint();
+        } else {
+            setActiveSidebarButton(btnDosen);
+            showUnassignedModuleInfo("Daftar Dosen");
+        }
     }//GEN-LAST:event_btnDosenActionPerformed
 
     private void btnMatkulActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMatkulActionPerformed
-        setActiveSidebarButton(btnMatkul);
-        showUnassignedModuleInfo("Daftar Mata Kuliah");
+        if (frmMataKuliah != null) {
+            frmMataKuliah.loadCourses();
+            contentLayout.show(pnlContent, "MATKUL");
+            setActiveSidebarButton(btnMatkul);
+            pnlContent.revalidate();
+            pnlContent.repaint();
+        } else {
+            setActiveSidebarButton(btnMatkul);
+            showUnassignedModuleInfo("Daftar Mata Kuliah");
+        }
     }//GEN-LAST:event_btnMatkulActionPerformed
 
     private void btnTahunPelajaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTahunPelajaranActionPerformed
-        setActiveSidebarButton(btnTahunPelajaran);
-        showUnassignedModuleInfo("Tahun Pelajaran");
+        if (frmAcademicYear != null) {
+            frmAcademicYear.loadAcademicYears();
+            contentLayout.show(pnlContent, "TAHUN_PELAJARAN");
+            setActiveSidebarButton(btnTahunPelajaran);
+            pnlContent.revalidate();
+            pnlContent.repaint();
+        } else {
+            setActiveSidebarButton(btnTahunPelajaran);
+            showUnassignedModuleInfo("Tahun Pelajaran");
+        }
     }//GEN-LAST:event_btnTahunPelajaranActionPerformed
 
     private void btnKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKelasActionPerformed
@@ -492,6 +519,15 @@ public class FrmMainAdmin extends javax.swing.JFrame {
 
             frmUser = new frontend.FrmUser();
             pnlContent.add(frmUser, "USER");
+            
+            frmDosen = new frontend.FrmDosen();
+            pnlContent.add(frmDosen, "DOSEN");
+
+            frmMataKuliah = new frontend.FrmMataKuliah();
+            pnlContent.add(frmMataKuliah, "MATKUL");
+
+            frmAcademicYear = new frontend.FrmAcademicYear();
+            pnlContent.add(frmAcademicYear, "TAHUN_PELAJARAN");
 
             // tambahkan navigasi halaman lain disini
             initSidebarButtons(
@@ -635,7 +671,7 @@ public class FrmMainAdmin extends javax.swing.JFrame {
                     javax.swing.JOptionPane.INFORMATION_MESSAGE
             );
         }
-
+        
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnDosen;
