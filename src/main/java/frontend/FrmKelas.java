@@ -1,0 +1,367 @@
+/*
+ * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
+ */
+package frontend;
+
+import backend.model.StudentClass;
+import backend.repository.StudentClassRepository;
+import backend.repository.StudentClassRepository.ComboOption;
+import java.awt.event.MouseAdapter;
+import java.awt.event.MouseEvent;
+import java.sql.SQLException;
+import java.util.ArrayList;
+import java.util.HashMap;
+import java.util.List;
+import java.util.Map;
+import java.util.UUID;
+import javax.swing.DefaultComboBoxModel;
+import javax.swing.JOptionPane;
+import javax.swing.table.DefaultTableModel;
+
+/**
+ *
+ * @author ahmad
+ */
+public class FrmKelas extends javax.swing.JPanel {
+
+    private final StudentClassRepository repository = new StudentClassRepository();
+    private List<StudentClass> listStudentClass = new ArrayList<>();
+    private final Map<UUID, String> academicYearNames = new HashMap<>();
+
+    /**
+     * Creates new form FrmKelas
+     */
+    public FrmKelas() {
+        initComponents();
+        txtId.setEditable(false);
+        txtCari.setText("");
+        jTable1.addMouseListener(new MouseAdapter() {
+            @Override
+            public void mouseClicked(MouseEvent evt) {
+                jTable1MouseClicked(evt);
+            }
+        });
+        tampilkanCombo();
+        tampilkanData();
+        kosongkanForm();
+    }
+
+    public void tampilkanCombo() {
+        DefaultComboBoxModel<Object> model = new DefaultComboBoxModel<>();
+        academicYearNames.clear();
+
+        try {
+            List<ComboOption> options = repository.findAcademicYearOptions();
+            for (ComboOption opt : options) {
+                model.addElement(opt);
+                if (opt.getId() != null) {
+                    academicYearNames.put(opt.getId(), opt.getLabel());
+                }
+            }
+            cmbAcademicYear.setModel(model);
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat tahun ajaran: " + e.getMessage());
+        }
+    }
+
+    private void pilihAcademicYearById(UUID targetId) {
+        for (int i = 0; i < cmbAcademicYear.getItemCount(); i++) {
+            Object item = cmbAcademicYear.getItemAt(i);
+            if (item instanceof ComboOption opt && targetId != null && targetId.equals(opt.getId())) {
+                cmbAcademicYear.setSelectedIndex(i);
+                return;
+            }
+        }
+        if (cmbAcademicYear.getItemCount() > 0) {
+            cmbAcademicYear.setSelectedIndex(0);
+        }
+    }
+
+    private UUID getSelectedAcademicYearId() {
+        Object selected = cmbAcademicYear.getSelectedItem();
+        if (selected instanceof ComboOption opt) {
+            return opt.getId();
+        }
+        return null;
+    }
+
+    public void kosongkanForm() {
+        txtId.setText("");
+        txtStuClass.setText("");
+        if (cmbAcademicYear.getItemCount() > 0) {
+            cmbAcademicYear.setSelectedIndex(0);
+        }
+    }
+
+    public void tampilkanData() {
+        try {
+            isiTabel(repository.findAll());
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat data kelas: " + e.getMessage());
+        }
+    }
+
+    public void cari(String keyword) {
+        try {
+            isiTabel(repository.search(keyword));
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal mencari data kelas: " + e.getMessage());
+        }
+    }
+
+    private void isiTabel(List<StudentClass> data) {
+        String[] kolom = {"UUID", "Tahun Ajaran", "Kelas"};
+        DefaultTableModel model = new DefaultTableModel(new Object[][]{}, kolom) {
+            @Override
+            public boolean isCellEditable(int row, int column) {
+                return false;
+            }
+        };
+
+        listStudentClass = data;
+        for (StudentClass sc : listStudentClass) {
+            Object[] rowData = new Object[3];
+            rowData[0] = sc.getId();
+            rowData[1] = academicYearNames.getOrDefault(sc.getAcademic_year_id(), "-");
+            rowData[2] = sc.getName();
+            model.addRow(rowData);
+        }
+        jTable1.setModel(model);
+    }
+
+    private void jTable1MouseClicked(MouseEvent evt) {
+        int row = jTable1.getSelectedRow();
+        if (row < 0 || row >= listStudentClass.size()) {
+            return;
+        }
+
+        StudentClass selected = listStudentClass.get(row);
+        txtId.setText(selected.getId() != null ? selected.getId().toString() : "");
+        pilihAcademicYearById(selected.getAcademic_year_id());
+        txtStuClass.setText(selected.getName() != null ? selected.getName() : "");
+    }
+
+    /**
+     * This method is called from within the constructor to initialize the form.
+     * WARNING: Do NOT modify this code. The content of this method is always
+     * regenerated by the Form Editor.
+     */
+    @SuppressWarnings("unchecked")
+    // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
+    private void initComponents() {
+
+        jLabel1 = new javax.swing.JLabel();
+        jLabel2 = new javax.swing.JLabel();
+        jLabel3 = new javax.swing.JLabel();
+        txtId = new javax.swing.JTextField();
+        txtStuClass = new javax.swing.JTextField();
+        cmbAcademicYear = new javax.swing.JComboBox<>();
+        btnSave = new javax.swing.JButton();
+        btnAdd = new javax.swing.JButton();
+        btnDelete = new javax.swing.JButton();
+        txtCari = new javax.swing.JTextField();
+        btnCari = new javax.swing.JButton();
+        jScrollPane1 = new javax.swing.JScrollPane();
+        jTable1 = new javax.swing.JTable();
+
+        jLabel1.setText("ID");
+
+        jLabel2.setText("Tahun Ajaran");
+
+        jLabel3.setText("Kelas");
+
+        txtStuClass.addActionListener(this::txtStuClassActionPerformed);
+
+        cmbAcademicYear.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        btnSave.setText("Simpan");
+        btnSave.addActionListener(this::btnSaveActionPerformed);
+
+        btnAdd.setText("Tambah Baru");
+        btnAdd.addActionListener(this::btnAddActionPerformed);
+
+        btnDelete.setText("Hapus");
+        btnDelete.addActionListener(this::btnDeleteActionPerformed);
+
+        txtCari.addActionListener(this::txtCariActionPerformed);
+
+        btnCari.setText("Cari");
+        btnCari.addActionListener(this::btnCariActionPerformed);
+
+        jTable1.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null},
+                {null, null, null},
+                {null, null, null},
+                {null, null, null}
+            },
+            new String [] {
+                "UUID", "Tahun Ajaran", "Kelas"
+            }
+        ));
+        jScrollPane1.setViewportView(jTable1);
+
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
+        layout.setHorizontalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.TRAILING)
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 459, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addGroup(javax.swing.GroupLayout.Alignment.LEADING, layout.createSequentialGroup()
+                        .addGap(18, 18, 18)
+                        .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING, false)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(btnAdd)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnDelete)
+                                .addGap(18, 18, 18)
+                                .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 137, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addGap(18, 18, 18)
+                                .addComponent(btnCari))
+                            .addComponent(btnSave)
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel1, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtId))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel2, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(cmbAcademicYear, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
+                            .addGroup(layout.createSequentialGroup()
+                                .addComponent(jLabel3, javax.swing.GroupLayout.PREFERRED_SIZE, 99, javax.swing.GroupLayout.PREFERRED_SIZE)
+                                .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
+                                .addComponent(txtStuClass)))))
+                .addContainerGap(139, Short.MAX_VALUE))
+        );
+        layout.setVerticalGroup(
+            layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+            .addGroup(layout.createSequentialGroup()
+                .addGap(13, 13, 13)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel1)
+                    .addComponent(txtId, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel2)
+                    .addComponent(cmbAcademicYear, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(10, 10, 10)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(jLabel3)
+                    .addComponent(txtStuClass, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                .addGap(18, 18, 18)
+                .addComponent(btnSave)
+                .addGap(18, 18, 18)
+                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
+                    .addComponent(btnAdd)
+                    .addComponent(btnDelete)
+                    .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(btnCari))
+                .addGap(18, 18, 18)
+                .addComponent(jScrollPane1, javax.swing.GroupLayout.DEFAULT_SIZE, 280, Short.MAX_VALUE)
+                .addGap(18, 18, 18))
+        );
+    }// </editor-fold>//GEN-END:initComponents
+
+    private void txtStuClassActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtStuClassActionPerformed
+        // TODO add your handling code here:
+    }//GEN-LAST:event_txtStuClassActionPerformed
+
+    private void btnDeleteActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDeleteActionPerformed
+        String idText = txtId.getText().trim();
+        if (idText.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Pilih data kelas yang akan dihapus terlebih dahulu.");
+            return;
+        }
+
+        int confirm = JOptionPane.showConfirmDialog(
+                this,
+                "Yakin ingin menghapus kelas ini?",
+                "Konfirmasi Hapus",
+                JOptionPane.YES_NO_OPTION);
+        if (confirm != JOptionPane.YES_OPTION) {
+            return;
+        }
+
+        try {
+            if (repository.delete(UUID.fromString(idText))) {
+                tampilkanData();
+                kosongkanForm();
+                JOptionPane.showMessageDialog(this, "Data kelas berhasil dihapus.");
+            } else {
+                JOptionPane.showMessageDialog(this, "Data kelas tidak ditemukan.");
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal menghapus data kelas: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnDeleteActionPerformed
+
+    private void btnAddActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnAddActionPerformed
+        kosongkanForm();
+    }//GEN-LAST:event_btnAddActionPerformed
+
+    private void btnSaveActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSaveActionPerformed
+        UUID academicYearId = getSelectedAcademicYearId();
+        String className = txtStuClass.getText().trim();
+
+        if (academicYearId == null) {
+            JOptionPane.showMessageDialog(this, "Tahun ajaran wajib dipilih.");
+            return;
+        }
+        if (className.isEmpty()) {
+            JOptionPane.showMessageDialog(this, "Nama kelas wajib diisi.");
+            return;
+        }
+
+        StudentClass studentClass = new StudentClass();
+        studentClass.setAcademic_year_id(academicYearId);
+        studentClass.setName(className);
+
+        try {
+            String idText = txtId.getText().trim();
+            boolean success;
+            if (idText.isEmpty()) {
+                success = repository.insert(studentClass);
+            } else {
+                studentClass.setId(UUID.fromString(idText));
+                success = repository.update(studentClass);
+            }
+
+            if (success) {
+                tampilkanData();
+                kosongkanForm();
+                JOptionPane.showMessageDialog(this, "Data kelas berhasil disimpan.");
+            } else {
+                JOptionPane.showMessageDialog(this, "Data kelas gagal disimpan.");
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal menyimpan data kelas: " + e.getMessage());
+        }
+    }//GEN-LAST:event_btnSaveActionPerformed
+
+    private void btnCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnCariActionPerformed
+        cari(txtCari.getText());
+    }//GEN-LAST:event_btnCariActionPerformed
+
+    private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
+        cari(txtCari.getText());
+    }//GEN-LAST:event_txtCariActionPerformed
+
+
+    // Variables declaration - do not modify//GEN-BEGIN:variables
+    private javax.swing.JButton btnAdd;
+    private javax.swing.JButton btnCari;
+    private javax.swing.JButton btnDelete;
+    private javax.swing.JButton btnSave;
+    private javax.swing.JComboBox<Object> cmbAcademicYear;
+    private javax.swing.JLabel jLabel1;
+    private javax.swing.JLabel jLabel2;
+    private javax.swing.JLabel jLabel3;
+    private javax.swing.JScrollPane jScrollPane1;
+    private javax.swing.JTable jTable1;
+    private javax.swing.JTextField txtCari;
+    private javax.swing.JTextField txtId;
+    private javax.swing.JTextField txtStuClass;
+    // End of variables declaration//GEN-END:variables
+}
