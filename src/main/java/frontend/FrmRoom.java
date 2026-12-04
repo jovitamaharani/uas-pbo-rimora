@@ -1,6 +1,6 @@
 /*
  * Click nbfs://nbhost/SystemFileSystem/Templates/Licenses/license-default.txt to change this license
- * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JFrame.java to edit this template
+ * Click nbfs://nbhost/SystemFileSystem/Templates/GUIForms/JPanel.java to edit this template
  */
 package frontend;
 
@@ -18,12 +18,13 @@ import javax.swing.table.DefaultTableModel;
  *
  * @author HP OMNIBOOK
  */
-public class FrmRoom extends javax.swing.JFrame {
+public class FrmRoom extends javax.swing.JPanel {
 
     private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmRoom.class.getName());
 
     private final RoomRepository roomRepository = new RoomRepository();
     private List<Room> listRoom = new ArrayList<>();
+    private boolean selectedIsActive = true;
 
     /**
      * Creates new form FrmRoom
@@ -49,15 +50,15 @@ public class FrmRoom extends javax.swing.JFrame {
         txtChairs.setText("");
         txtTables.setText("");
         txtFacilities.setText("");
-        chkIsActive.setSelected(true);
         txtImagePath.setText("");
+        selectedIsActive = true;
         if (cmbRoomType.getItemCount() > 0) {
             cmbRoomType.setSelectedIndex(0);
         }
     }
 
     public void tampilkanData() {
-        String[] kolom = {"Nama Ruang", "Gedung", "Status"};
+        String[] kolom = {"Nama Ruang", "Gedung", "Lantai", "Kapasitas", "Kursi / Meja", "Fasilitas"};
         DefaultTableModel model = new DefaultTableModel(new Object[][]{}, kolom) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -67,11 +68,14 @@ public class FrmRoom extends javax.swing.JFrame {
 
         try {
             listRoom = roomRepository.findAll();
-            Object[] rowData = new Object[3];
+            Object[] rowData = new Object[6];
             for (Room rm : listRoom) {
                 rowData[0] = rm.getName();
                 rowData[1] = rm.getBuilding();
-                rowData[2] = rm.getStatus().toUpperCase();
+                rowData[2] = rm.getFloor();
+                rowData[3] = rm.getCapacity();
+                rowData[4] = rm.getChairs() + " / " + rm.getTables();
+                rowData[5] = rm.getFacilities();
                 model.addRow(rowData);
             }
             tblRoom.setModel(model);
@@ -81,7 +85,7 @@ public class FrmRoom extends javax.swing.JFrame {
     }
 
     public void cari(String keyword) {
-        String[] kolom = {"Nama Ruang", "Gedung", "Status"};
+        String[] kolom = {"Nama Ruang", "Gedung", "Lantai", "Kapasitas", "Kursi / Meja", "Fasilitas"};
         DefaultTableModel model = new DefaultTableModel(new Object[][]{}, kolom) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -91,11 +95,14 @@ public class FrmRoom extends javax.swing.JFrame {
 
         try {
             listRoom = roomRepository.search(keyword, null, null);
-            Object[] rowData = new Object[3];
+            Object[] rowData = new Object[6];
             for (Room rm : listRoom) {
                 rowData[0] = rm.getName();
                 rowData[1] = rm.getBuilding();
-                rowData[2] = rm.getStatus().toUpperCase();
+                rowData[2] = rm.getFloor();
+                rowData[3] = rm.getCapacity();
+                rowData[4] = rm.getChairs() + " / " + rm.getTables();
+                rowData[5] = rm.getFacilities();
                 model.addRow(rowData);
             }
             tblRoom.setModel(model);
@@ -121,7 +128,6 @@ public class FrmRoom extends javax.swing.JFrame {
         jLabel6 = new javax.swing.JLabel();
         jLabel7 = new javax.swing.JLabel();
         jLabel8 = new javax.swing.JLabel();
-        jLabel9 = new javax.swing.JLabel();
         jLabel10 = new javax.swing.JLabel();
         jLabel11 = new javax.swing.JLabel();
         txtIdRoom = new javax.swing.JTextField();
@@ -132,7 +138,6 @@ public class FrmRoom extends javax.swing.JFrame {
         txtChairs = new javax.swing.JTextField();
         txtTables = new javax.swing.JTextField();
         txtFacilities = new javax.swing.JTextField();
-        chkIsActive = new javax.swing.JCheckBox();
         txtImagePath = new javax.swing.JTextField();
         cmbRoomType = new javax.swing.JComboBox();
         btnSimpan = new javax.swing.JButton();
@@ -142,8 +147,6 @@ public class FrmRoom extends javax.swing.JFrame {
         btnCari = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblRoom = new javax.swing.JTable();
-
-        setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
 
         jLabel1.setText("ID");
 
@@ -161,16 +164,11 @@ public class FrmRoom extends javax.swing.JFrame {
 
         jLabel8.setText("Fasilitas");
 
-        jLabel9.setText("Status Aktif");
-
         jLabel10.setText("Path Gambar");
 
         jLabel11.setText("Tipe Ruang");
 
         txtIdRoom.setEditable(false);
-
-        chkIsActive.setSelected(true);
-        chkIsActive.setText("Aktif");
 
         btnSimpan.setText("Simpan");
         btnSimpan.addActionListener(this::btnSimpanActionPerformed);
@@ -186,13 +184,13 @@ public class FrmRoom extends javax.swing.JFrame {
 
         tblRoom.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null},
-                {null, null, null},
-                {null, null, null},
-                {null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Nama Ruang", "Gedung", "Status"
+                "Nama Ruang", "Gedung", "Lantai", "Kapasitas", "Kursi / Meja", "Fasilitas"
             }
         ));
         tblRoom.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -202,8 +200,8 @@ public class FrmRoom extends javax.swing.JFrame {
         });
         jScrollPane1.setViewportView(tblRoom);
 
-        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(getContentPane());
-        getContentPane().setLayout(layout);
+        javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
+        this.setLayout(layout);
         layout.setHorizontalGroup(
             layout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
             .addGroup(layout.createSequentialGroup()
@@ -214,7 +212,7 @@ public class FrmRoom extends javax.swing.JFrame {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btnHapus)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 179, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnCari, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(btnSimpan)
@@ -252,10 +250,6 @@ public class FrmRoom extends javax.swing.JFrame {
                             .addGap(18, 18, 18)
                             .addComponent(txtFacilities))
                         .addGroup(layout.createSequentialGroup()
-                            .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addGap(18, 18, 18)
-                            .addComponent(chkIsActive))
-                        .addGroup(layout.createSequentialGroup()
                             .addComponent(jLabel10, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
                             .addComponent(txtImagePath))
@@ -263,7 +257,7 @@ public class FrmRoom extends javax.swing.JFrame {
                             .addComponent(jLabel11, javax.swing.GroupLayout.PREFERRED_SIZE, 88, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGap(18, 18, 18)
                             .addComponent(cmbRoomType, 0, javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE)))
-                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
+                    .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 620, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addContainerGap(23, Short.MAX_VALUE))
         );
         layout.setVerticalGroup(
@@ -303,10 +297,6 @@ public class FrmRoom extends javax.swing.JFrame {
                     .addComponent(txtFacilities, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(8, 8, 8)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
-                    .addComponent(jLabel9)
-                    .addComponent(chkIsActive))
-                .addGap(8, 8, 8)
-                .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(jLabel10)
                     .addComponent(txtImagePath, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE))
                 .addGap(8, 8, 8)
@@ -325,8 +315,6 @@ public class FrmRoom extends javax.swing.JFrame {
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
                 .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
         );
-
-        pack();
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
@@ -368,7 +356,7 @@ public class FrmRoom extends javax.swing.JFrame {
 
         String facilities = txtFacilities.getText().trim();
         rm.setFacilities(facilities.isEmpty() ? "-" : facilities);
-        rm.setActive(chkIsActive.isSelected());
+        rm.setActive(isNew ? true : selectedIsActive);
         rm.setImagePath(txtImagePath.getText().trim());
         rm.setRoomType(cmbRoomType.getSelectedItem() != null
                 ? cmbRoomType.getSelectedItem().toString()
@@ -428,7 +416,7 @@ public class FrmRoom extends javax.swing.JFrame {
         txtChairs.setText(Integer.toString(rm.getChairs()));
         txtTables.setText(Integer.toString(rm.getTables()));
         txtFacilities.setText(rm.getFacilities() != null ? rm.getFacilities() : "");
-        chkIsActive.setSelected(rm.isActive());
+        selectedIsActive = rm.isActive();
         txtImagePath.setText(rm.getImagePath() != null ? rm.getImagePath() : "");
         cmbRoomType.setSelectedItem(rm.getRoomType() != null ? rm.getRoomType() : "Lain-lain");
     }//GEN-LAST:event_tblRoomMouseClicked
@@ -454,8 +442,14 @@ public class FrmRoom extends javax.swing.JFrame {
         }
         //</editor-fold>
 
-        /* Create and display the form */
-        java.awt.EventQueue.invokeLater(() -> new FrmRoom().setVisible(true));
+        /* Create and display the panel inside a test frame */
+        java.awt.EventQueue.invokeLater(() -> {
+            javax.swing.JFrame frame = new javax.swing.JFrame("Daftar Ruang Kelas");
+            frame.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
+            frame.setContentPane(new FrmRoom());
+            frame.pack();
+            frame.setVisible(true);
+        });
     }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
@@ -463,7 +457,6 @@ public class FrmRoom extends javax.swing.JFrame {
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnSimpan;
     private javax.swing.JButton btnTambahBaru;
-    private javax.swing.JCheckBox chkIsActive;
     private javax.swing.JComboBox cmbRoomType;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;
@@ -475,7 +468,6 @@ public class FrmRoom extends javax.swing.JFrame {
     private javax.swing.JLabel jLabel6;
     private javax.swing.JLabel jLabel7;
     private javax.swing.JLabel jLabel8;
-    private javax.swing.JLabel jLabel9;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblRoom;
     private javax.swing.JTextField txtBuilding;
