@@ -20,211 +20,217 @@ import java.time.LocalDate;
 import java.time.LocalTime;
 import java.time.format.DateTimeParseException;
 
-public class FrmJurnalActivity1 extends javax.swing.JPanel {
+  
 
-    private List<ScheduleOption> daftarJadwal = new ArrayList<>();
-    private List<Report> daftarReportTampil = new ArrayList<>();
+    public class FrmJurnalActivity1 extends javax.swing.JPanel {
 
-    /**
-     * Creates new form FrmJurnalActivity1
-     */
-    public FrmJurnalActivity1() {
-        initComponents();
+        private List<ScheduleOption> daftarJadwal = new ArrayList<>();
+        private List<Report> daftarReportTampil = new ArrayList<>();
 
-        btnTambahBaru.addActionListener(e -> tambahBaru());
-        btnHapus.addActionListener(e -> hapusJurnal());
-        btnCari.addActionListener(e -> cariJurnal());
+        /**
+         * Creates new form FrmJurnalActivity1
+         */
+        public FrmJurnalActivity1() {
+            initComponents();
 
-        aturComboBox();
-        loadJenisAktivitas();
-        loadJadwal();
-        loadDataJurnal();
-    }
+            btnTambahBaru.addActionListener(e -> tambahBaru());
+            btnHapus.addActionListener(e -> hapusJurnal());
+            btnCari.addActionListener(e -> cariJurnal());
 
-    private void aturComboBox() {
-        cmbMode.removeAllItems();
-        cmbMode.addItem("offline");
-        cmbMode.addItem("online");
-        cmbMode.addItem("hybrid");
-
-        cmbKehadiranDosen.removeAllItems();
-        cmbKehadiranDosen.addItem("hadir");
-        cmbKehadiranDosen.addItem("izin");
-        cmbKehadiranDosen.addItem("tidak hadir");
-    }
-
-    private void loadJenisAktivitas() {
-        ReportRepository repository = new ReportRepository();
-
-        try {
-            cmbJenisAktivitas.removeAllItems();
-
-            for (String jenis : repository.findAllActivityTypes()) {
-                cmbJenisAktivitas.addItem(jenis);
-            }
-
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(
-                    this,
-                    "Gagal mengambil jenis aktivitas: " + e.getMessage(),
-                    "Kesalahan Database",
-                    JOptionPane.ERROR_MESSAGE
-            );
-        }
-    }
-
-    private void tambahBaru() {
-        txtTanggalLaporan.setText("");
-        txtDeskripsi.setText("");
-        txtDosenMasuk.setText("");
-        txtDosenKeluar.setText("");
-        txtMahasiswaKeluar.setText("");
-        txtJumlahMahasiswa.setText("");
-
-        if (cmbJadwal.getItemCount() > 0) {
-            cmbJadwal.setSelectedIndex(0);
+            aturComboBox();
+            loadJenisAktivitas();
+            loadJadwal();
+            loadDataJurnal();
         }
 
-        if (cmbJenisAktivitas.getItemCount() > 0) {
-            cmbJenisAktivitas.setSelectedIndex(0);
+        private void aturComboBox() {
+            cmbMode.removeAllItems();
+            cmbMode.addItem("offline");
+            cmbMode.addItem("online");
+            cmbMode.addItem("hybrid");
+
+            cmbKehadiranDosen.removeAllItems();
+            cmbKehadiranDosen.addItem("hadir");
+            cmbKehadiranDosen.addItem("izin");
+            cmbKehadiranDosen.addItem("tidak hadir");
         }
 
-        cmbMode.setSelectedIndex(0);
-        cmbKehadiranDosen.setSelectedIndex(0);
-
-        txtTanggalLaporan.requestFocus();
-
-        JOptionPane.showMessageDialog(
-                this,
-                "Form berhasil dikosongkan. Silakan isi jurnal baru."
-        );
-    }
-
-    private void hapusJurnal() {
-        int selectedRow = jTable.getSelectedRow();
-
-        if (selectedRow == -1) {
-            JOptionPane.showMessageDialog(this,
-                    "Pilih jurnal yang ingin dihapus terlebih dahulu.");
-            return;
-        }
-
-        int modelRow = jTable.convertRowIndexToModel(selectedRow);
-
-        Report report = daftarReportTampil.get(modelRow);
-
-        int konfirmasi = JOptionPane.showConfirmDialog(
-                this,
-                "Yakin ingin menghapus jurnal "
-                + report.getCourse() + " tanggal "
-                + report.getReportDate() + "?",
-                "Konfirmasi Hapus",
-                JOptionPane.YES_NO_OPTION
-        );
-
-        if (konfirmasi != JOptionPane.YES_OPTION) {
-            return;
-        }
-
-        try {
+        private void loadJenisAktivitas() {
             ReportRepository repository = new ReportRepository();
 
-            boolean berhasil = repository.deleteReport(report.getId());
+            try {
+                cmbJenisAktivitas.removeAllItems();
 
-            if (berhasil) {
-                JOptionPane.showMessageDialog(this,
-                        "Jurnal berhasil dihapus!");
+                for (String jenis : repository.findAllActivityTypes()) {
+                    cmbJenisAktivitas.addItem(jenis);
+                }
 
-                txtCari.setText("");
-                loadDataJurnal();
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(
+                        this,
+                        "Gagal mengambil jenis aktivitas: " + e.getMessage(),
+                        "Kesalahan Database",
+                        JOptionPane.ERROR_MESSAGE
+                );
+            }
+        }
 
-            } else {
-                JOptionPane.showMessageDialog(this,
-                        "Data jurnal tidak ditemukan.");
+        private void tambahBaru() {
+            txtTanggalLaporan.setText("");
+            txtDeskripsi.setText("");
+            txtDosenMasuk.setText("");
+            txtDosenKeluar.setText("");
+            txtMahasiswaKeluar.setText("");
+            txtJumlahMahasiswa.setText("");
+
+            if (cmbJadwal.getItemCount() > 0) {
+                cmbJadwal.setSelectedIndex(0);
             }
 
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Gagal menghapus jurnal: " + e.getMessage(),
-                    "Kesalahan Database",
-                    JOptionPane.ERROR_MESSAGE);
-        }
-    }
-
-    private void loadJadwal() {
-        ReportRepository repository = new ReportRepository();
-
-        try {
-            daftarJadwal = repository.findAllSchedules();
-
-            cmbJadwal.removeAllItems();
-
-            for (ScheduleOption jadwal : daftarJadwal) {
-                cmbJadwal.addItem(jadwal.toString());
+            if (cmbJenisAktivitas.getItemCount() > 0) {
+                cmbJenisAktivitas.setSelectedIndex(0);
             }
 
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Gagal mengambil data jadwal: " + e.getMessage(),
-                    "Kesalahan Database",
-                    JOptionPane.ERROR_MESSAGE);
+            cmbMode.setSelectedIndex(0);
+            cmbKehadiranDosen.setSelectedIndex(0);
+
+            txtTanggalLaporan.requestFocus();
+
+            JOptionPane.showMessageDialog(
+                    this,
+                    "Form berhasil dikosongkan. Silakan isi jurnal baru."
+            );
         }
-    }
 
-    private void loadDataJurnal() {
-        ReportRepository repository = new ReportRepository();
+        private void hapusJurnal() {
+            int selectedRow = jTable.getSelectedRow();
 
-        try {
-            daftarReportTampil = repository.findAllReports();
-            tampilkanDataJurnal();
+            if (selectedRow == -1) {
+                JOptionPane.showMessageDialog(this,
+                        "Pilih jurnal yang ingin dihapus terlebih dahulu.");
+                return;
+            }
 
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Gagal mengambil data jurnal: " + e.getMessage(),
-                    "Kesalahan Database",
-                    JOptionPane.ERROR_MESSAGE);
+            int modelRow = jTable.convertRowIndexToModel(selectedRow);
+
+            Report report = daftarReportTampil.get(modelRow);
+
+            int konfirmasi = JOptionPane.showConfirmDialog(
+                    this,
+                    "Yakin ingin menghapus jurnal "
+                    + report.getCourse() + " tanggal "
+                    + report.getReportDate() + "?",
+                    "Konfirmasi Hapus",
+                    JOptionPane.YES_NO_OPTION
+            );
+
+            if (konfirmasi != JOptionPane.YES_OPTION) {
+                return;
+            }
+
+            try {
+                ReportRepository repository = new ReportRepository();
+
+                boolean berhasil = repository.deleteReport(report.getId());
+
+                if (berhasil) {
+                    JOptionPane.showMessageDialog(this,
+                            "Jurnal berhasil dihapus!");
+
+                    txtCari.setText("");
+                    loadDataJurnal();
+
+                } else {
+                    JOptionPane.showMessageDialog(this,
+                            "Data jurnal tidak ditemukan.");
+                }
+
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Gagal menghapus jurnal: " + e.getMessage(),
+                        "Kesalahan Database",
+                        JOptionPane.ERROR_MESSAGE);
+            }
         }
-    }
 
-    private void tampilkanDataJurnal() {
-        DefaultTableModel model
-                = (DefaultTableModel) jTable.getModel();
+        private void loadJadwal() {
+            ReportRepository repository = new ReportRepository();
 
-        model.setRowCount(0);
+            try {
+                daftarJadwal = repository.findAllSchedules();
 
-        for (Report report : daftarReportTampil) {
-            model.addRow(new Object[]{
-                report.getReportDate(),
-                report.getCourse(),
-                report.getLecturer(),
-                report.getActivityType()
-            });
+                cmbJadwal.removeAllItems();
+
+                for (ScheduleOption jadwal : daftarJadwal) {
+                    cmbJadwal.addItem(jadwal.toString());
+                }
+
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Gagal mengambil data jadwal: " + e.getMessage(),
+                        "Kesalahan Database",
+                        JOptionPane.ERROR_MESSAGE);
+            }
         }
-    }
 
-    private void cariJurnal() {
-        ReportRepository repository = new ReportRepository();
+        private void loadDataJurnal() {
+            ReportRepository repository = new ReportRepository();
 
-        try {
-            daftarReportTampil
-                    = repository.searchReports(txtCari.getText().trim());
+            try {
+                daftarReportTampil = repository.findAllReports();
+                tampilkanDataJurnal();
 
-            tampilkanDataJurnal();
-
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this,
-                    "Gagal mencari jurnal: " + e.getMessage(),
-                    "Kesalahan Database",
-                    JOptionPane.ERROR_MESSAGE);
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Gagal mengambil data jurnal: " + e.getMessage(),
+                        "Kesalahan Database",
+                        JOptionPane.ERROR_MESSAGE);
+            }
         }
-    }
 
-    /**
-     * This method is called from within the constructor to initialize the form.
-     * WARNING: Do NOT modify this code. The content of this method is always
-     * regenerated by the Form Editor.
-     */
-    @SuppressWarnings("unchecked")
+        private void tampilkanDataJurnal() {
+            DefaultTableModel model
+                    = (DefaultTableModel) jTable.getModel();
+
+            model.setRowCount(0);
+
+            for (Report report : daftarReportTampil) {
+                model.addRow(new Object[]{
+                    report.getReportDate(),
+                    report.getCourse(),
+                    report.getLecturer(),
+                    report.getActivityType(),
+                    report.getMode(),
+                    report.getLecturerAttendance(),
+                    report.getStudentAttendance(),
+                    report.getDescription()
+                });
+            }
+        }
+
+        private void cariJurnal() {
+            ReportRepository repository = new ReportRepository();
+
+            try {
+                daftarReportTampil
+                        = repository.searchReports(txtCari.getText().trim());
+
+                tampilkanDataJurnal();
+
+            } catch (SQLException e) {
+                JOptionPane.showMessageDialog(this,
+                        "Gagal mencari jurnal: " + e.getMessage(),
+                        "Kesalahan Database",
+                        JOptionPane.ERROR_MESSAGE);
+            }
+        }
+
+        /**
+         * This method is called from within the constructor to initialize the
+         * form. WARNING: Do NOT modify this code. The content of this method is
+         * always regenerated by the Form Editor.
+         */
+        @SuppressWarnings("unchecked")
     // <editor-fold defaultstate="collapsed" desc="Generated Code">//GEN-BEGIN:initComponents
     private void initComponents() {
 
@@ -254,12 +260,12 @@ public class FrmJurnalActivity1 extends javax.swing.JPanel {
         txtCari = new javax.swing.JTextField();
         btnCari = new javax.swing.JButton();
         jLabel9 = new javax.swing.JLabel();
-        jScrollPane2 = new javax.swing.JScrollPane();
-        jTable = new javax.swing.JTable();
         lblJumlahMahasiswa = new javax.swing.JLabel();
         txtJumlahMahasiswa = new javax.swing.JTextField();
         lblKehadiranDosen = new javax.swing.JLabel();
         cmbKehadiranDosen = new javax.swing.JComboBox<>();
+        jScrollPane2 = new javax.swing.JScrollPane();
+        jTable = new javax.swing.JTable();
 
         lblTitle.setFont(new java.awt.Font("Segoe UI", 1, 14)); // NOI18N
         lblTitle.setText("JURNAL ACTIVITY CONTROL");
@@ -314,19 +320,6 @@ public class FrmJurnalActivity1 extends javax.swing.JPanel {
         jLabel9.setFont(new java.awt.Font("Segoe UI", 0, 14)); // NOI18N
         jLabel9.setText("Data Jurnal Aktivitas");
 
-        jTable.setModel(new javax.swing.table.DefaultTableModel(
-            new Object [][] {
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null},
-                {null, null, null, null}
-            },
-            new String [] {
-                "Tanggal", "Mata Kuliah", "Dosen", "Aktivitas"
-            }
-        ));
-        jScrollPane2.setViewportView(jTable);
-
         lblJumlahMahasiswa.setText("Jumlah Mahasiswa Hadir");
 
         txtJumlahMahasiswa.addActionListener(this::txtJumlahMahasiswaActionPerformed);
@@ -334,6 +327,24 @@ public class FrmJurnalActivity1 extends javax.swing.JPanel {
         lblKehadiranDosen.setText("Kehadiran Dosen");
 
         cmbKehadiranDosen.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Item 1", "Item 2", "Item 3", "Item 4" }));
+
+        jTable.setModel(new javax.swing.table.DefaultTableModel(
+            new Object [][] {
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null, null}
+            },
+            new String [] {
+                "Tanggal", "Mata Kuliah", "Dosen", "Aktivitas", "Mode", "Kehadiran Dosen", "Jumlah Mahasiswa", "Deskripsi"
+            }
+        ));
+        jTable.addMouseListener(new java.awt.event.MouseAdapter() {
+            public void mouseClicked(java.awt.event.MouseEvent evt) {
+                jTableMouseClicked(evt);
+            }
+        });
+        jScrollPane2.setViewportView(jTable);
 
         javax.swing.GroupLayout pnlJurnalLayout = new javax.swing.GroupLayout(pnlJurnal);
         pnlJurnal.setLayout(pnlJurnalLayout);
@@ -383,8 +394,8 @@ public class FrmJurnalActivity1 extends javax.swing.JPanel {
                         .addContainerGap(javax.swing.GroupLayout.DEFAULT_SIZE, Short.MAX_VALUE))
                     .addGroup(pnlJurnalLayout.createSequentialGroup()
                         .addGroup(pnlJurnalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
+                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 735, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(jLabel9, javax.swing.GroupLayout.PREFERRED_SIZE, 135, javax.swing.GroupLayout.PREFERRED_SIZE)
-                            .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 383, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(lblKehadiranDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 134, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addComponent(cmbKehadiranDosen, javax.swing.GroupLayout.PREFERRED_SIZE, 170, javax.swing.GroupLayout.PREFERRED_SIZE)
                             .addGroup(pnlJurnalLayout.createSequentialGroup()
@@ -397,7 +408,7 @@ public class FrmJurnalActivity1 extends javax.swing.JPanel {
                                 .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 294, javax.swing.GroupLayout.PREFERRED_SIZE)
                                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                                 .addComponent(btnCari)))
-                        .addGap(0, 54, Short.MAX_VALUE))))
+                        .addGap(0, 1511, Short.MAX_VALUE))))
         );
         pnlJurnalLayout.setVerticalGroup(
             pnlJurnalLayout.createParallelGroup(javax.swing.GroupLayout.Alignment.LEADING)
@@ -458,8 +469,8 @@ public class FrmJurnalActivity1 extends javax.swing.JPanel {
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                 .addComponent(jLabel9)
                 .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 402, javax.swing.GroupLayout.PREFERRED_SIZE)
-                .addContainerGap(179, Short.MAX_VALUE))
+                .addComponent(jScrollPane2, javax.swing.GroupLayout.PREFERRED_SIZE, 570, javax.swing.GroupLayout.PREFERRED_SIZE)
+                .addGap(0, 11, Short.MAX_VALUE))
         );
 
         javax.swing.GroupLayout layout = new javax.swing.GroupLayout(this);
@@ -578,6 +589,70 @@ public class FrmJurnalActivity1 extends javax.swing.JPanel {
     private void txtJumlahMahasiswaActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtJumlahMahasiswaActionPerformed
         // TODO add your handling code here:
     }//GEN-LAST:event_txtJumlahMahasiswaActionPerformed
+
+    private void jTableMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_jTableMouseClicked
+        int selectedRow = jTable.getSelectedRow();
+
+        if (selectedRow == -1) {
+            return;
+        }
+
+        int modelRow = jTable.convertRowIndexToModel(selectedRow);
+
+        Report report = daftarReportTampil.get(modelRow);
+
+        // Mengisi tanggal
+        txtTanggalLaporan.setText(
+                report.getReportDate() == null
+                ? "" : report.getReportDate().toString()
+        );
+
+        // Mengisi jenis aktivitas
+        cmbJenisAktivitas.setSelectedItem(report.getActivityType());
+
+        // Mengisi mode
+        cmbMode.setSelectedItem(report.getMode());
+
+        // Mengisi deskripsi
+        txtDeskripsi.setText(report.getDescription());
+
+        // Mengisi waktu aktivitas
+        txtDosenMasuk.setText(
+                report.getLecturerEnter() == null
+                ? "" : report.getLecturerEnter().toString()
+        );
+
+        txtDosenKeluar.setText(
+                report.getLecturerLeave() == null
+                ? "" : report.getLecturerLeave().toString()
+        );
+
+        txtMahasiswaKeluar.setText(
+                report.getStudentLeaving() == null
+                ? "" : report.getStudentLeaving().toString()
+        );
+
+        // Mengisi jumlah mahasiswa
+        txtJumlahMahasiswa.setText(
+                report.getStudentAttendance() == null
+                ? "" : report.getStudentAttendance().toString()
+        );
+
+        // Mengisi kehadiran dosen
+        cmbKehadiranDosen.setSelectedItem(
+                report.getLecturerAttendance()
+        );
+
+        // Memilih jadwal yang sesuai
+        for (int i = 0; i < daftarJadwal.size(); i++) {
+            if (daftarJadwal.get(i).getId()
+                    .equals(report.getScheduleId())) {
+
+                cmbJadwal.setSelectedIndex(i);
+                break;
+            }
+        }
+    }//GEN-LAST:event_jTableMouseClicked
 
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
