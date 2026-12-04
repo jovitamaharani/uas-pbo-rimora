@@ -560,17 +560,6 @@ public class FrmJadwal extends javax.swing.JPanel {
     }//GEN-LAST:event_cmbRoomActionPerformed
 
 
-    public static void main(String[] args) {
-        java.awt.EventQueue.invokeLater(() -> {
-            javax.swing.JFrame frame = new javax.swing.JFrame("Tes Jadwal");
-            frame.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-            frame.setContentPane(new FrmJadwal());
-            frame.pack();
-            frame.setLocationRelativeTo(null);
-            frame.setVisible(true);
-        });
-    }
-
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnAdd;
     private javax.swing.JButton btnAdd1;

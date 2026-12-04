@@ -16,6 +16,8 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     private frontend.FrmDosen frmDosen;
     private frontend.FrmMataKuliah frmMataKuliah;
     private frontend.FrmAcademicYear frmAcademicYear;
+    private frontend.FrmKelas frmKelas;
+    private frontend.FrmJadwal frmJadwal;
 
     private final java.util.List<javax.swing.JButton> sidebarButtons = new java.util.ArrayList<>();
     private final java.awt.Color sidebarBg = new java.awt.Color(248, 250, 252);
@@ -409,13 +411,31 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_btnTahunPelajaranActionPerformed
 
     private void btnKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKelasActionPerformed
-        setActiveSidebarButton(btnKelas);
-        showUnassignedModuleInfo("Daftar Kelas");
+        if (frmKelas != null) {
+            frmKelas.tampilkanCombo();
+            frmKelas.tampilkanData();
+            contentLayout.show(pnlContent, "KELAS");
+            setActiveSidebarButton(btnKelas);
+            pnlContent.revalidate();
+            pnlContent.repaint();
+        } else {
+            setActiveSidebarButton(btnKelas);
+            showUnassignedModuleInfo("Daftar Kelas");
+        }
     }//GEN-LAST:event_btnKelasActionPerformed
 
     private void btnJadwalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJadwalActionPerformed
-        setActiveSidebarButton(btnJadwal);
-        showUnassignedModuleInfo("Jadwal Mata Kuliah");
+        if (frmJadwal != null) {
+            frmJadwal.tampilkanCombo();
+            frmJadwal.tampilkanData();
+            contentLayout.show(pnlContent, "JADWAL");
+            setActiveSidebarButton(btnJadwal);
+            pnlContent.revalidate();
+            pnlContent.repaint();
+        } else {
+            setActiveSidebarButton(btnJadwal);
+            showUnassignedModuleInfo("Jadwal Mata Kuliah");
+        }
     }//GEN-LAST:event_btnJadwalActionPerformed
 
     private void btnPeminjamanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeminjamanActionPerformed
@@ -565,6 +585,12 @@ public class FrmMainAdmin extends javax.swing.JFrame {
 
             frmAcademicYear = new frontend.FrmAcademicYear();
             pnlContent.add(frmAcademicYear, "TAHUN_PELAJARAN");
+
+            frmKelas = new frontend.FrmKelas();
+            pnlContent.add(frmKelas, "KELAS");
+
+            frmJadwal = new frontend.FrmJadwal();
+            pnlContent.add(frmJadwal, "JADWAL");
 
         frmJurnal = new frontend.FrmJurnalActivity1();
         pnlContent.add(frmJurnal, "JURNAL");
