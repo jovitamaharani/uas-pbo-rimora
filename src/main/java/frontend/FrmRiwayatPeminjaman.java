@@ -5,7 +5,7 @@
 package frontend;
 
 import backend.model.OccupancyLog;
-import backend.repository.OccupancyLogRepository;
+import backend.service.OccupancyLogService;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -19,9 +19,7 @@ import javax.swing.table.DefaultTableModel;
  */
 public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmRiwayatPeminjaman.class.getName());
-
-    private final OccupancyLogRepository repository = new OccupancyLogRepository();
+    private final OccupancyLogService service = new OccupancyLogService();
     private List<OccupancyLog> listLog = new ArrayList<>();
 
     /**
@@ -37,7 +35,7 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
         DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
         model.addElement("Semua Ruang");
         try {
-            for (String roomName : repository.findRoomNames()) {
+            for (String roomName : service.getRoomNames()) {
                 model.addElement(roomName);
             }
         } catch (SQLException e) {
@@ -51,7 +49,7 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
         DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
         model.addElement("Semua Tanggal");
         try {
-            for (String date : repository.findUsageDates()) {
+            for (String date : service.getUsageDates()) {
                 model.addElement(date);
             }
         } catch (SQLException e) {
@@ -78,7 +76,7 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
         };
 
         try {
-            listLog = repository.search(keyword, roomName, null, usageDate);
+            listLog = service.search(keyword, roomName, null, usageDate);
             Object[] rowData = new Object[6];
             for (OccupancyLog log : listLog) {
                 rowData[0] = log.getTanggalDipinjam();
@@ -196,37 +194,6 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
         muatFilterRuang();
         tampilkanData();
     }//GEN-LAST:event_btnRefreshActionPerformed
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the panel inside a test frame */
-        java.awt.EventQueue.invokeLater(() -> {
-            javax.swing.JFrame frame = new javax.swing.JFrame("Riwayat Peminjaman");
-            frame.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-            frame.setContentPane(new FrmRiwayatPeminjaman());
-            frame.pack();
-            frame.setVisible(true);
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCari;

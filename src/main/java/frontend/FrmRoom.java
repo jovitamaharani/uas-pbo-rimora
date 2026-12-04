@@ -5,7 +5,7 @@
 package frontend;
 
 import backend.model.Room;
-import backend.repository.RoomRepository;
+import backend.service.RoomService;
 import java.sql.SQLException;
 import java.util.ArrayList;
 import java.util.List;
@@ -20,9 +20,7 @@ import javax.swing.table.DefaultTableModel;
  */
 public class FrmRoom extends javax.swing.JPanel {
 
-    private static final java.util.logging.Logger logger = java.util.logging.Logger.getLogger(FrmRoom.class.getName());
-
-    private final RoomRepository roomRepository = new RoomRepository();
+    private final RoomService roomService = new RoomService();
     private List<Room> listRoom = new ArrayList<>();
     private boolean selectedIsActive = true;
 
@@ -75,7 +73,7 @@ public class FrmRoom extends javax.swing.JPanel {
         };
 
         try {
-            listRoom = roomRepository.search(keyword, null, status);
+            listRoom = roomService.search(keyword, null, status);
             Object[] rowData = new Object[7];
             for (Room rm : listRoom) {
                 rowData[0] = rm.getName();
@@ -309,14 +307,6 @@ public class FrmRoom extends javax.swing.JPanel {
     }// </editor-fold>//GEN-END:initComponents
 
     private void btnSimpanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnSimpanActionPerformed
-        String name = txtName.getText().trim();
-        String building = txtBuilding.getText().trim();
-
-        if (name.isEmpty() || building.isEmpty()) {
-            JOptionPane.showMessageDialog(this, "Nama Ruang dan Gedung wajib diisi.");
-            return;
-        }
-
         int floor;
         int capacity;
         int chairs;
@@ -338,23 +328,21 @@ public class FrmRoom extends javax.swing.JPanel {
             rm.setId(UUID.fromString(idText));
         }
 
-        rm.setName(name);
-        rm.setBuilding(building);
+        rm.setName(txtName.getText());
+        rm.setBuilding(txtBuilding.getText());
         rm.setFloor(floor);
         rm.setCapacity(capacity);
         rm.setChairs(chairs);
         rm.setTables(tables);
-
-        String facilities = txtFacilities.getText().trim();
-        rm.setFacilities(facilities.isEmpty() ? "-" : facilities);
+        rm.setFacilities(txtFacilities.getText());
         rm.setActive(isNew ? true : selectedIsActive);
-        rm.setImagePath(txtImagePath.getText().trim());
+        rm.setImagePath(txtImagePath.getText());
         rm.setRoomType(cmbRoomType.getSelectedItem() != null
                 ? cmbRoomType.getSelectedItem().toString()
                 : "Lain-lain");
 
         try {
-            boolean success = isNew ? roomRepository.insert(rm) : roomRepository.update(rm);
+            boolean success = isNew ? roomService.create(rm) : roomService.update(rm);
             if (success) {
                 txtIdRoom.setText(rm.getId() != null ? rm.getId().toString() : "");
                 tampilkanData();
@@ -362,6 +350,8 @@ public class FrmRoom extends javax.swing.JPanel {
             } else {
                 JOptionPane.showMessageDialog(this, "Data gagal disimpan.");
             }
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Error database: " + e.getMessage());
         }
@@ -380,9 +370,11 @@ public class FrmRoom extends javax.swing.JPanel {
 
         Room rm = listRoom.get(row);
         try {
-            roomRepository.delete(rm.getId());
+            roomService.delete(rm.getId());
             kosongkanForm();
             tampilkanData();
+        } catch (IllegalArgumentException e) {
+            JOptionPane.showMessageDialog(this, e.getMessage());
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Gagal menghapus data: " + e.getMessage());
         }
@@ -419,37 +411,6 @@ public class FrmRoom extends javax.swing.JPanel {
         txtImagePath.setText(rm.getImagePath() != null ? rm.getImagePath() : "");
         cmbRoomType.setSelectedItem(rm.getRoomType() != null ? rm.getRoomType() : "Lain-lain");
     }//GEN-LAST:event_tblRoomMouseClicked
-
-    /**
-     * @param args the command line arguments
-     */
-    public static void main(String args[]) {
-        /* Set the Nimbus look and feel */
-        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
-         * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-         */
-        try {
-            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                if ("Nimbus".equals(info.getName())) {
-                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                    break;
-                }
-            }
-        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-            logger.log(java.util.logging.Level.SEVERE, null, ex);
-        }
-        //</editor-fold>
-
-        /* Create and display the panel inside a test frame */
-        java.awt.EventQueue.invokeLater(() -> {
-            javax.swing.JFrame frame = new javax.swing.JFrame("Daftar Ruang Kelas");
-            frame.setDefaultCloseOperation(javax.swing.WindowConstants.EXIT_ON_CLOSE);
-            frame.setContentPane(new FrmRoom());
-            frame.pack();
-            frame.setVisible(true);
-        });
-    }
 
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnCari;
