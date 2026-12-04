@@ -37,82 +37,75 @@
       <Layout>
         <DimensionLayout dim="0">
           <Group type="103" groupAlignment="0" attributes="0">
-              <Group type="102" alignment="0" attributes="0">
+              <Group type="102" attributes="0">
                   <EmptySpace max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="0" attributes="0">
-                      <Group type="102" alignment="0" attributes="0">
-                          <Group type="103" groupAlignment="1" max="-2" attributes="0">
-                              <Group type="102" attributes="0">
-                                  <Component id="txtMahasiswaKeluar" min="-2" pref="170" max="-2" attributes="0"/>
-                                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Component id="txtJumlahMahasiswa" max="32767" attributes="0"/>
-                              </Group>
-                              <Component id="jScrollPane1" alignment="0" max="32767" attributes="0"/>
-                              <Group type="103" alignment="1" groupAlignment="0" attributes="0">
-                                  <Component id="lblTitle" alignment="0" min="-2" pref="271" max="-2" attributes="0"/>
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Component id="lblTanggalLaporan" min="-2" pref="103" max="-2" attributes="0"/>
-                                      <EmptySpace min="-2" pref="80" max="-2" attributes="0"/>
-                                      <Component id="lblJenisAktivitas" min="-2" pref="91" max="-2" attributes="0"/>
-                                  </Group>
-                                  <Component id="lblDeskripsi" alignment="0" min="-2" pref="88" max="-2" attributes="0"/>
-                                  <Component id="lblWaktuAktivitas" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Component id="lblDosenMasuk" min="-2" pref="74" max="-2" attributes="0"/>
-                                      <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
-                                      <Component id="lblDosenKeluar" min="-2" pref="96" max="-2" attributes="0"/>
-                                  </Group>
-                                  <Component id="lblMahasiswaKeluar" alignment="0" min="-2" pref="108" max="-2" attributes="0"/>
-                                  <Group type="102" alignment="0" attributes="0">
-                                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                          <Component id="lblJadwal" alignment="0" min="-2" pref="59" max="-2" attributes="0"/>
-                                          <Component id="cmbJadwal" alignment="0" pref="171" max="32767" attributes="0"/>
-                                          <Component id="txtTanggalLaporan" alignment="0" max="32767" attributes="0"/>
-                                      </Group>
-                                      <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                      <Group type="103" groupAlignment="0" max="-2" attributes="0">
-                                          <Component id="cmbMode" alignment="0" pref="211" max="32767" attributes="0"/>
-                                          <Component id="lblMode" alignment="0" min="-2" pref="87" max="-2" attributes="0"/>
-                                          <Component id="cmbJenisAktivitas" alignment="0" max="32767" attributes="0"/>
-                                      </Group>
-                                  </Group>
-                              </Group>
+                      <Component id="lblKehadiranDosen" alignment="0" min="-2" pref="134" max="-2" attributes="0"/>
+                      <Component id="cmbKehadiranDosen" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
+                      <Group type="103" groupAlignment="1" max="-2" attributes="0">
+                          <Group type="102" attributes="0">
+                              <Component id="txtMahasiswaKeluar" min="-2" pref="170" max="-2" attributes="0"/>
+                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <Component id="txtJumlahMahasiswa" max="32767" attributes="0"/>
+                          </Group>
+                          <Component id="jScrollPane1" alignment="0" max="32767" attributes="0"/>
+                          <Group type="103" alignment="1" groupAlignment="0" attributes="0">
+                              <Component id="lblTitle" alignment="0" min="-2" pref="271" max="-2" attributes="0"/>
                               <Group type="102" alignment="0" attributes="0">
-                                  <Component id="txtDosenMasuk" min="-2" pref="170" max="-2" attributes="0"/>
+                                  <Component id="lblTanggalLaporan" min="-2" pref="103" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="80" max="-2" attributes="0"/>
+                                  <Component id="lblJenisAktivitas" min="-2" pref="91" max="-2" attributes="0"/>
+                              </Group>
+                              <Component id="lblDeskripsi" alignment="0" min="-2" pref="88" max="-2" attributes="0"/>
+                              <Component id="lblWaktuAktivitas" alignment="0" min="-2" pref="111" max="-2" attributes="0"/>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Component id="lblDosenMasuk" min="-2" pref="74" max="-2" attributes="0"/>
+                                  <EmptySpace min="-2" pref="109" max="-2" attributes="0"/>
+                                  <Component id="lblDosenKeluar" min="-2" pref="96" max="-2" attributes="0"/>
+                              </Group>
+                              <Component id="lblMahasiswaKeluar" alignment="0" min="-2" pref="108" max="-2" attributes="0"/>
+                              <Group type="102" alignment="0" attributes="0">
+                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                      <Component id="lblJadwal" alignment="0" min="-2" pref="59" max="-2" attributes="0"/>
+                                      <Component id="cmbJadwal" alignment="0" pref="171" max="32767" attributes="0"/>
+                                      <Component id="txtTanggalLaporan" alignment="0" max="32767" attributes="0"/>
+                                  </Group>
                                   <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                                  <Group type="103" groupAlignment="0" attributes="0">
-                                      <Component id="txtDosenKeluar" pref="212" max="32767" attributes="0"/>
-                                      <Group type="102" attributes="0">
-                                          <Component id="lblJumlahMahasiswa" min="-2" pref="164" max="-2" attributes="0"/>
-                                          <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
-                                      </Group>
+                                  <Group type="103" groupAlignment="0" max="-2" attributes="0">
+                                      <Component id="cmbMode" alignment="0" pref="211" max="32767" attributes="0"/>
+                                      <Component id="lblMode" alignment="0" min="-2" pref="87" max="-2" attributes="0"/>
+                                      <Component id="cmbJenisAktivitas" alignment="0" max="32767" attributes="0"/>
                                   </Group>
                               </Group>
                           </Group>
-                          <EmptySpace max="32767" attributes="0"/>
+                          <Group type="102" alignment="0" attributes="0">
+                              <Component id="txtDosenMasuk" min="-2" pref="170" max="-2" attributes="0"/>
+                              <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                              <Group type="103" groupAlignment="0" attributes="0">
+                                  <Component id="txtDosenKeluar" pref="212" max="32767" attributes="0"/>
+                                  <Group type="102" attributes="0">
+                                      <Component id="lblJumlahMahasiswa" min="-2" pref="164" max="-2" attributes="0"/>
+                                      <EmptySpace min="0" pref="0" max="32767" attributes="0"/>
+                                  </Group>
+                              </Group>
+                          </Group>
                       </Group>
-                      <Group type="102" attributes="0">
-                          <Group type="103" groupAlignment="0" attributes="0">
-                              <Component id="jScrollPane2" min="-2" pref="735" max="-2" attributes="0"/>
-                              <Component id="jLabel9" alignment="0" min="-2" pref="135" max="-2" attributes="0"/>
-                              <Component id="lblKehadiranDosen" alignment="0" min="-2" pref="134" max="-2" attributes="0"/>
-                              <Component id="cmbKehadiranDosen" alignment="0" min="-2" pref="170" max="-2" attributes="0"/>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Component id="btnSimpan" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="btnTambahBaru" min="-2" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                              <Group type="102" alignment="0" attributes="0">
-                                  <Component id="txtCari" min="-2" pref="294" max="-2" attributes="0"/>
-                                  <EmptySpace max="-2" attributes="0"/>
-                                  <Component id="btnCari" min="-2" max="-2" attributes="0"/>
-                              </Group>
-                          </Group>
-                          <EmptySpace min="0" pref="1511" max="32767" attributes="0"/>
+                      <Component id="jScrollPane2" min="-2" pref="735" max="-2" attributes="0"/>
+                      <Component id="jLabel9" min="-2" pref="135" max="-2" attributes="0"/>
+                      <Group type="102" alignment="0" attributes="0">
+                          <Component id="btnSimpan" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btnTambahBaru" min="-2" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btnHapus" min="-2" max="-2" attributes="0"/>
+                      </Group>
+                      <Group type="102" alignment="0" attributes="0">
+                          <Component id="txtCari" min="-2" pref="294" max="-2" attributes="0"/>
+                          <EmptySpace max="-2" attributes="0"/>
+                          <Component id="btnCari" min="-2" max="-2" attributes="0"/>
                       </Group>
                   </Group>
+                  <EmptySpace pref="1511" max="32767" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
@@ -126,7 +119,7 @@
                       <Component id="lblJadwal" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="lblMode" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace max="-2" attributes="0"/>
+                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="cmbJadwal" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="cmbMode" alignment="3" min="-2" max="-2" attributes="0"/>
@@ -171,22 +164,22 @@
                   <Component id="lblKehadiranDosen" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
                   <Component id="cmbKehadiranDosen" min="-2" max="-2" attributes="0"/>
-                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
+                  <EmptySpace type="separate" max="-2" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="btnSimpan" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="btnTambahBaru" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="btnHapus" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace max="-2" attributes="0"/>
+                  <EmptySpace pref="16" max="32767" attributes="0"/>
                   <Group type="103" groupAlignment="3" attributes="0">
                       <Component id="txtCari" alignment="3" min="-2" max="-2" attributes="0"/>
                       <Component id="btnCari" alignment="3" min="-2" max="-2" attributes="0"/>
                   </Group>
-                  <EmptySpace type="unrelated" max="-2" attributes="0"/>
-                  <Component id="jLabel9" min="-2" max="-2" attributes="0"/>
                   <EmptySpace max="-2" attributes="0"/>
-                  <Component id="jScrollPane2" min="-2" pref="570" max="-2" attributes="0"/>
-                  <EmptySpace min="0" pref="11" max="32767" attributes="0"/>
+                  <Component id="jLabel9" min="-2" max="-2" attributes="0"/>
+                  <EmptySpace min="-2" pref="8" max="-2" attributes="0"/>
+                  <Component id="jScrollPane2" min="-2" pref="144" max="-2" attributes="0"/>
+                  <EmptySpace max="-2" attributes="0"/>
               </Group>
           </Group>
         </DimensionLayout>
