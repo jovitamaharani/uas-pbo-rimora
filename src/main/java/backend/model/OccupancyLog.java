@@ -1,5 +1,6 @@
 package backend.model;
 
+import java.time.LocalDate;
 import java.time.LocalDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.UUID;
@@ -22,6 +23,7 @@ public class OccupancyLog {
     private String classroom;
     private String course;
     private String purpose;
+    private LocalDate usageDate;
     private LocalDateTime displayStartTime;
     private LocalDateTime displayEndTime;
     private boolean ongoing;
@@ -131,6 +133,21 @@ public class OccupancyLog {
 
     public void setPurpose(String purpose) {
         this.purpose = purpose;
+    }
+
+    public LocalDate getUsageDate() {
+        return usageDate;
+    }
+
+    public void setUsageDate(LocalDate usageDate) {
+        this.usageDate = usageDate;
+    }
+
+    public String getTanggalDipinjam() {
+        if (usageDate != null) {
+            return usageDate.toString();
+        }
+        return startTime != null ? startTime.toLocalDate().toString() : "-";
     }
 
     public LocalDateTime getDisplayStartTime() {

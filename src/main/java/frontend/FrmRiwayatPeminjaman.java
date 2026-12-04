@@ -44,6 +44,20 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
             JOptionPane.showMessageDialog(this, "Gagal memuat daftar ruang: " + e.getMessage());
         }
         cmbFilterRuang.setModel(model);
+        muatFilterTanggal();
+    }
+
+    public void muatFilterTanggal() {
+        DefaultComboBoxModel<String> model = new DefaultComboBoxModel<>();
+        model.addElement("Semua Tanggal");
+        try {
+            for (String date : repository.findUsageDates()) {
+                model.addElement(date);
+            }
+        } catch (SQLException e) {
+            JOptionPane.showMessageDialog(this, "Gagal memuat daftar tanggal: " + e.getMessage());
+        }
+        cmbFilterTanggal.setModel(model);
     }
 
     public void tampilkanData() {
@@ -51,11 +65,11 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
         String roomName = cmbFilterRuang.getSelectedItem() != null
                 ? cmbFilterRuang.getSelectedItem().toString()
                 : "Semua Ruang";
-        String status = cmbFilterStatus.getSelectedItem() != null
-                ? cmbFilterStatus.getSelectedItem().toString()
-                : "Semua Status";
+        String usageDate = cmbFilterTanggal.getSelectedItem() != null
+                ? cmbFilterTanggal.getSelectedItem().toString()
+                : "Semua Tanggal";
 
-        String[] kolom = {"Waktu Pengajuan", "Ruang", "Peminjam", "Detail Peminjaman", "Status"};
+        String[] kolom = {"Tanggal Dipinjam", "Waktu Pengajuan", "Ruang", "Peminjam", "Detail Peminjaman", "Status"};
         DefaultTableModel model = new DefaultTableModel(new Object[][]{}, kolom) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -64,14 +78,15 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
         };
 
         try {
-            listLog = repository.search(keyword, roomName, status);
-            Object[] rowData = new Object[5];
+            listLog = repository.search(keyword, roomName, null, usageDate);
+            Object[] rowData = new Object[6];
             for (OccupancyLog log : listLog) {
-                rowData[0] = log.getWaktuPengajuan();
-                rowData[1] = log.getRoomName();
-                rowData[2] = log.getPeminjam();
-                rowData[3] = log.getDetailPeminjaman();
-                rowData[4] = log.getStatusDisplay();
+                rowData[0] = log.getTanggalDipinjam();
+                rowData[1] = log.getWaktuPengajuan();
+                rowData[2] = log.getRoomName();
+                rowData[3] = log.getPeminjam();
+                rowData[4] = log.getDetailPeminjaman();
+                rowData[5] = log.getStatusDisplay();
                 model.addRow(rowData);
             }
             tblRiwayat.setModel(model);
@@ -90,8 +105,8 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
     private void initComponents() {
 
         txtCari = new javax.swing.JTextField();
+        cmbFilterTanggal = new javax.swing.JComboBox<>();
         cmbFilterRuang = new javax.swing.JComboBox<>();
-        cmbFilterStatus = new javax.swing.JComboBox<>();
         btnCari = new javax.swing.JButton();
         btnRefresh = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
@@ -99,11 +114,11 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
 
         txtCari.addActionListener(this::txtCariActionPerformed);
 
+        cmbFilterTanggal.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Tanggal" }));
+        cmbFilterTanggal.addActionListener(this::cmbFilterTanggalActionPerformed);
+
         cmbFilterRuang.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Ruang" }));
         cmbFilterRuang.addActionListener(this::cmbFilterRuangActionPerformed);
-
-        cmbFilterStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Status", "Terpakai", "Selesai" }));
-        cmbFilterStatus.addActionListener(this::cmbFilterStatusActionPerformed);
 
         btnCari.setText("Cari");
         btnCari.addActionListener(this::btnCariActionPerformed);
@@ -113,13 +128,13 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
 
         tblRiwayat.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null},
-                {null, null, null, null, null}
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null},
+                {null, null, null, null, null, null}
             },
             new String [] {
-                "Waktu Pengajuan", "Ruang", "Peminjam", "Detail Peminjaman", "Status"
+                "Tanggal Dipinjam", "Waktu Pengajuan", "Ruang", "Peminjam", "Detail Peminjaman", "Status"
             }
         ));
         jScrollPane1.setViewportView(tblRiwayat);
@@ -135,11 +150,11 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
                     .addGroup(layout.createSequentialGroup()
                         .addComponent(txtCari, javax.swing.GroupLayout.DEFAULT_SIZE, 220, Short.MAX_VALUE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbFilterTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(cmbFilterRuang, javax.swing.GroupLayout.PREFERRED_SIZE, 130, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
-                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(btnCari, javax.swing.GroupLayout.PREFERRED_SIZE, 72, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(btnCari, javax.swing.GroupLayout.PREFERRED_SIZE, 65, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnRefresh)))
                 .addGap(18, 18, 18))
@@ -150,8 +165,8 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
                 .addGap(18, 18, 18)
                 .addGroup(layout.createParallelGroup(javax.swing.GroupLayout.Alignment.BASELINE)
                     .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbFilterTanggal, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(cmbFilterRuang, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
-                    .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCari)
                     .addComponent(btnRefresh))
                 .addGap(14, 14, 14)
@@ -168,18 +183,17 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
         tampilkanData();
     }//GEN-LAST:event_txtCariActionPerformed
 
+    private void cmbFilterTanggalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFilterTanggalActionPerformed
+        tampilkanData();
+    }//GEN-LAST:event_cmbFilterTanggalActionPerformed
+
     private void cmbFilterRuangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFilterRuangActionPerformed
         tampilkanData();
     }//GEN-LAST:event_cmbFilterRuangActionPerformed
 
-    private void cmbFilterStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFilterStatusActionPerformed
-        tampilkanData();
-    }//GEN-LAST:event_cmbFilterStatusActionPerformed
-
     private void btnRefreshActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRefreshActionPerformed
         txtCari.setText("");
         muatFilterRuang();
-        cmbFilterStatus.setSelectedIndex(0);
         tampilkanData();
     }//GEN-LAST:event_btnRefreshActionPerformed
 
@@ -218,7 +232,7 @@ public class FrmRiwayatPeminjaman extends javax.swing.JPanel {
     private javax.swing.JButton btnCari;
     private javax.swing.JButton btnRefresh;
     private javax.swing.JComboBox<String> cmbFilterRuang;
-    private javax.swing.JComboBox<String> cmbFilterStatus;
+    private javax.swing.JComboBox<String> cmbFilterTanggal;
     private javax.swing.JScrollPane jScrollPane1;
     private javax.swing.JTable tblRiwayat;
     private javax.swing.JTextField txtCari;
