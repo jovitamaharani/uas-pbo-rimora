@@ -13,6 +13,9 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     private frontend.FrmUser frmUser;
     private frontend.FrmJurnalActivity1 frmJurnal;
     private frontend.FrmRingkasan frmRingkasan;
+    private frontend.FrmDosen frmDosen;
+    private frontend.FrmMataKuliah frmMataKuliah;
+    private frontend.FrmAcademicYear frmAcademicYear;
 
     private final java.util.List<javax.swing.JButton> sidebarButtons = new java.util.ArrayList<>();
     private final java.awt.Color sidebarBg = new java.awt.Color(248, 250, 252);
@@ -367,18 +370,42 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_btnUserActionPerformed
 
     private void btnDosenActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnDosenActionPerformed
-        setActiveSidebarButton(btnDosen);
-        showUnassignedModuleInfo("Daftar Dosen");
+        if (frmDosen != null) {
+            frmDosen.loadLecturers();
+            contentLayout.show(pnlContent, "DOSEN");
+            setActiveSidebarButton(btnDosen);
+            pnlContent.revalidate();
+            pnlContent.repaint();
+        } else {
+            setActiveSidebarButton(btnDosen);
+            showUnassignedModuleInfo("Daftar Dosen");
+        }
     }//GEN-LAST:event_btnDosenActionPerformed
 
     private void btnMatkulActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnMatkulActionPerformed
-        setActiveSidebarButton(btnMatkul);
-        showUnassignedModuleInfo("Daftar Mata Kuliah");
+        if (frmMataKuliah != null) {
+            frmMataKuliah.loadCourses();
+            contentLayout.show(pnlContent, "MATKUL");
+            setActiveSidebarButton(btnMatkul);
+            pnlContent.revalidate();
+            pnlContent.repaint();
+        } else {
+            setActiveSidebarButton(btnMatkul);
+            showUnassignedModuleInfo("Daftar Mata Kuliah");
+        }
     }//GEN-LAST:event_btnMatkulActionPerformed
 
     private void btnTahunPelajaranActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnTahunPelajaranActionPerformed
-        setActiveSidebarButton(btnTahunPelajaran);
-        showUnassignedModuleInfo("Tahun Pelajaran");
+        if (frmAcademicYear != null) {
+            frmAcademicYear.loadAcademicYears();
+            contentLayout.show(pnlContent, "TAHUN_PELAJARAN");
+            setActiveSidebarButton(btnTahunPelajaran);
+            pnlContent.revalidate();
+            pnlContent.repaint();
+        } else {
+            setActiveSidebarButton(btnTahunPelajaran);
+            showUnassignedModuleInfo("Tahun Pelajaran");
+        }
     }//GEN-LAST:event_btnTahunPelajaranActionPerformed
 
     private void btnKelasActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnKelasActionPerformed
@@ -392,13 +419,44 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_btnJadwalActionPerformed
 
     private void btnPeminjamanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnPeminjamanActionPerformed
+        frontend.FrmRiwayatPeminjaman panel = null;
+        for (java.awt.Component c : pnlContent.getComponents()) {
+            if (c instanceof frontend.FrmRiwayatPeminjaman p) {
+                panel = p;
+                break;
+            }
+        }
+        if (panel == null) {
+            panel = new frontend.FrmRiwayatPeminjaman();
+            pnlContent.add(panel, "RIWAYAT_PEMINJAMAN");
+        } else {
+            panel.muatFilterRuang();
+            panel.tampilkanData();
+        }
+        contentLayout.show(pnlContent, "RIWAYAT_PEMINJAMAN");
         setActiveSidebarButton(btnPeminjaman);
-        showUnassignedModuleInfo("Riwayat Peminjaman");
+        pnlContent.revalidate();
+        pnlContent.repaint();
     }//GEN-LAST:event_btnPeminjamanActionPerformed
 
     private void btnRuangActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRuangActionPerformed
+        frontend.FrmRoom panel = null;
+        for (java.awt.Component c : pnlContent.getComponents()) {
+            if (c instanceof frontend.FrmRoom r) {
+                panel = r;
+                break;
+            }
+        }
+        if (panel == null) {
+            panel = new frontend.FrmRoom();
+            pnlContent.add(panel, "RUANG");
+        } else {
+            panel.tampilkanData();
+        }
+        contentLayout.show(pnlContent, "RUANG");
         setActiveSidebarButton(btnRuang);
-        showUnassignedModuleInfo("Daftar Ruang Kelas");
+        pnlContent.revalidate();
+        pnlContent.repaint();
     }//GEN-LAST:event_btnRuangActionPerformed
 
     private void btnRingkasanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRingkasanActionPerformed
@@ -496,6 +554,17 @@ public class FrmMainAdmin extends javax.swing.JFrame {
 
         frmUser = new frontend.FrmUser();
         pnlContent.add(frmUser, "USER");
+            frmUser = new frontend.FrmUser();
+            pnlContent.add(frmUser, "USER");
+            
+            frmDosen = new frontend.FrmDosen();
+            pnlContent.add(frmDosen, "DOSEN");
+
+            frmMataKuliah = new frontend.FrmMataKuliah();
+            pnlContent.add(frmMataKuliah, "MATKUL");
+
+            frmAcademicYear = new frontend.FrmAcademicYear();
+            pnlContent.add(frmAcademicYear, "TAHUN_PELAJARAN");
 
         frmJurnal = new frontend.FrmJurnalActivity1();
         pnlContent.add(frmJurnal, "JURNAL");
@@ -646,6 +715,7 @@ public class FrmMainAdmin extends javax.swing.JFrame {
         );
     }
 
+        
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDashboard;
     private javax.swing.JButton btnDosen;
