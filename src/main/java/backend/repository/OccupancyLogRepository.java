@@ -41,7 +41,7 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
     private static final String BASE_SELECT = """
             SELECT o.id, o.room_id, v.room, o.user_id, v.user_name, o.schedule_id, o.booking_id,
                    v.course, v.classroom, v.purpose, o.start_time, o.end_time,
-                   v.start_time AS display_start_time, v.end_time AS display_end_time,
+                   v.usage_date, v.start_time AS display_start_time, v.end_time AS display_end_time,
                    v.is_ongoing, o.created_at
             FROM occupancy_logs o
             JOIN vw_occupancy_logs v ON v.id = o.id
@@ -85,6 +85,10 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
     }
 
     public List<OccupancyLog> search(String keyword, String roomName, String status) throws SQLException {
+        return search(keyword, roomName, status, null);
+    }
+
+    public List<OccupancyLog> search(String keyword, String roomName, String status, String usageDate) throws SQLException {
         StringBuilder sql = new StringBuilder(BASE_SELECT).append(" WHERE 1=1");
         List<Object> params = new ArrayList<>();
 
@@ -115,6 +119,11 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
             }
         }
 
+        if (usageDate != null && !usageDate.isBlank() && !"Semua Tanggal".equalsIgnoreCase(usageDate.trim())) {
+            sql.append(" AND v.usage_date = CAST(? AS date)");
+            params.add(usageDate.trim());
+        }
+
         sql.append(" ORDER BY o.start_time DESC, o.created_at DESC");
 
         List<OccupancyLog> list = new ArrayList<>();
@@ -131,6 +140,19 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
             }
         }
         return list;
+    }
+
+    public List<String> findUsageDates() throws SQLException {
+        String sql = "SELECT DISTINCT usage_date::text AS usage_date FROM vw_occupancy_logs WHERE usage_date IS NOT NULL ORDER BY usage_date DESC";
+        List<String> dates = new ArrayList<>();
+        try (Connection conn = DBHelper.getConnection();
+                PreparedStatement stmt = conn.prepareStatement(sql);
+                ResultSet rs = stmt.executeQuery()) {
+            while (rs.next()) {
+                dates.add(rs.getString("usage_date"));
+            }
+        }
+        return dates;
     }
 
     public List<String> findRoomNames() throws SQLException {
@@ -316,6 +338,9 @@ public class OccupancyLogRepository implements CrudRepository<OccupancyLog, UUID
 
         Timestamp createdTs = rs.getTimestamp("created_at");
         log.setCreatedAt(createdTs != null ? createdTs.toLocalDateTime() : null);
+
+        java.sql.Date usageDate = rs.getDate("usage_date");
+        log.setUsageDate(usageDate != null ? usageDate.toLocalDate() : null);
 
         Timestamp displayStartTs = rs.getTimestamp("display_start_time");
         log.setDisplayStartTime(displayStartTs != null ? displayStartTs.toLocalDateTime() : null);

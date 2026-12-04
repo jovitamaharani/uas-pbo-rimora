@@ -74,8 +74,15 @@ public class RoomRepository implements CrudRepository<Room, UUID> {
         }
 
         if (status != null && !status.isBlank() && !"Semua Status".equalsIgnoreCase(status.trim())) {
-            sql.append(" AND LOWER(COALESCE(v.status, CASE WHEN rm.is_active THEN 'kosong' ELSE 'nonaktif' END)) = LOWER(?)");
-            params.add(status.trim());
+            String trimmedStatus = status.trim();
+            if ("Aktif".equalsIgnoreCase(trimmedStatus)) {
+                sql.append(" AND rm.is_active = TRUE");
+            } else if ("Tidak Aktif".equalsIgnoreCase(trimmedStatus)) {
+                sql.append(" AND rm.is_active = FALSE");
+            } else {
+                sql.append(" AND LOWER(COALESCE(v.status, CASE WHEN rm.is_active THEN 'kosong' ELSE 'nonaktif' END)) = LOWER(?)");
+                params.add(trimmedStatus);
+            }
         }
 
         sql.append(" ORDER BY rm.building ASC, rm.floor ASC, rm.name ASC");

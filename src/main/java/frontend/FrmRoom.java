@@ -58,7 +58,15 @@ public class FrmRoom extends javax.swing.JPanel {
     }
 
     public void tampilkanData() {
-        String[] kolom = {"Nama Ruang", "Gedung", "Lantai", "Kapasitas", "Kursi / Meja", "Fasilitas"};
+        cari(txtCari.getText());
+    }
+
+    public void cari(String keyword) {
+        String status = cmbFilterStatus.getSelectedItem() != null
+                ? cmbFilterStatus.getSelectedItem().toString()
+                : "Semua Status";
+
+        String[] kolom = {"Nama Ruang", "Gedung", "Lantai", "Kapasitas", "Kursi / Meja", "Fasilitas", "Status"};
         DefaultTableModel model = new DefaultTableModel(new Object[][]{}, kolom) {
             @Override
             public boolean isCellEditable(int row, int column) {
@@ -67,8 +75,8 @@ public class FrmRoom extends javax.swing.JPanel {
         };
 
         try {
-            listRoom = roomRepository.findAll();
-            Object[] rowData = new Object[6];
+            listRoom = roomRepository.search(keyword, null, status);
+            Object[] rowData = new Object[7];
             for (Room rm : listRoom) {
                 rowData[0] = rm.getName();
                 rowData[1] = rm.getBuilding();
@@ -76,38 +84,12 @@ public class FrmRoom extends javax.swing.JPanel {
                 rowData[3] = rm.getCapacity();
                 rowData[4] = rm.getChairs() + " / " + rm.getTables();
                 rowData[5] = rm.getFacilities();
+                rowData[6] = rm.isActive() ? "Aktif" : "Tidak Aktif";
                 model.addRow(rowData);
             }
             tblRoom.setModel(model);
         } catch (SQLException e) {
             JOptionPane.showMessageDialog(this, "Gagal memuat data: " + e.getMessage());
-        }
-    }
-
-    public void cari(String keyword) {
-        String[] kolom = {"Nama Ruang", "Gedung", "Lantai", "Kapasitas", "Kursi / Meja", "Fasilitas"};
-        DefaultTableModel model = new DefaultTableModel(new Object[][]{}, kolom) {
-            @Override
-            public boolean isCellEditable(int row, int column) {
-                return false;
-            }
-        };
-
-        try {
-            listRoom = roomRepository.search(keyword, null, null);
-            Object[] rowData = new Object[6];
-            for (Room rm : listRoom) {
-                rowData[0] = rm.getName();
-                rowData[1] = rm.getBuilding();
-                rowData[2] = rm.getFloor();
-                rowData[3] = rm.getCapacity();
-                rowData[4] = rm.getChairs() + " / " + rm.getTables();
-                rowData[5] = rm.getFacilities();
-                model.addRow(rowData);
-            }
-            tblRoom.setModel(model);
-        } catch (SQLException e) {
-            JOptionPane.showMessageDialog(this, "Gagal mencari data: " + e.getMessage());
         }
     }
 
@@ -144,6 +126,7 @@ public class FrmRoom extends javax.swing.JPanel {
         btnTambahBaru = new javax.swing.JButton();
         btnHapus = new javax.swing.JButton();
         txtCari = new javax.swing.JTextField();
+        cmbFilterStatus = new javax.swing.JComboBox<>();
         btnCari = new javax.swing.JButton();
         jScrollPane1 = new javax.swing.JScrollPane();
         tblRoom = new javax.swing.JTable();
@@ -179,18 +162,23 @@ public class FrmRoom extends javax.swing.JPanel {
         btnHapus.setText("Hapus");
         btnHapus.addActionListener(this::btnHapusActionPerformed);
 
+        txtCari.addActionListener(this::txtCariActionPerformed);
+
+        cmbFilterStatus.setModel(new javax.swing.DefaultComboBoxModel<>(new String[] { "Semua Status", "Aktif", "Tidak Aktif" }));
+        cmbFilterStatus.addActionListener(this::cmbFilterStatusActionPerformed);
+
         btnCari.setText("Cari");
         btnCari.addActionListener(this::btnCariActionPerformed);
 
         tblRoom.setModel(new javax.swing.table.DefaultTableModel(
             new Object [][] {
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null},
-                {null, null, null, null, null, null}
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null},
+                {null, null, null, null, null, null, null}
             },
             new String [] {
-                "Nama Ruang", "Gedung", "Lantai", "Kapasitas", "Kursi / Meja", "Fasilitas"
+                "Nama Ruang", "Gedung", "Lantai", "Kapasitas", "Kursi / Meja", "Fasilitas", "Status"
             }
         ));
         tblRoom.addMouseListener(new java.awt.event.MouseAdapter() {
@@ -212,7 +200,9 @@ public class FrmRoom extends javax.swing.JPanel {
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.UNRELATED)
                         .addComponent(btnHapus)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
-                        .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 220, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, 180, javax.swing.GroupLayout.PREFERRED_SIZE)
+                        .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
+                        .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, 115, javax.swing.GroupLayout.PREFERRED_SIZE)
                         .addPreferredGap(javax.swing.LayoutStyle.ComponentPlacement.RELATED)
                         .addComponent(btnCari, javax.swing.GroupLayout.PREFERRED_SIZE, 74, javax.swing.GroupLayout.PREFERRED_SIZE))
                     .addComponent(btnSimpan)
@@ -310,6 +300,7 @@ public class FrmRoom extends javax.swing.JPanel {
                     .addComponent(btnTambahBaru)
                     .addComponent(btnHapus)
                     .addComponent(txtCari, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
+                    .addComponent(cmbFilterStatus, javax.swing.GroupLayout.PREFERRED_SIZE, javax.swing.GroupLayout.DEFAULT_SIZE, javax.swing.GroupLayout.PREFERRED_SIZE)
                     .addComponent(btnCari))
                 .addGap(14, 14, 14)
                 .addComponent(jScrollPane1, javax.swing.GroupLayout.PREFERRED_SIZE, 200, javax.swing.GroupLayout.PREFERRED_SIZE)
@@ -401,6 +392,14 @@ public class FrmRoom extends javax.swing.JPanel {
         cari(txtCari.getText());
     }//GEN-LAST:event_btnCariActionPerformed
 
+    private void txtCariActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_txtCariActionPerformed
+        cari(txtCari.getText());
+    }//GEN-LAST:event_txtCariActionPerformed
+
+    private void cmbFilterStatusActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_cmbFilterStatusActionPerformed
+        cari(txtCari.getText());
+    }//GEN-LAST:event_cmbFilterStatusActionPerformed
+
     private void tblRoomMouseClicked(java.awt.event.MouseEvent evt) {//GEN-FIRST:event_tblRoomMouseClicked
         int row = tblRoom.getSelectedRow();
         if (row < 0 || row >= listRoom.size()) {
@@ -457,6 +456,7 @@ public class FrmRoom extends javax.swing.JPanel {
     private javax.swing.JButton btnHapus;
     private javax.swing.JButton btnSimpan;
     private javax.swing.JButton btnTambahBaru;
+    private javax.swing.JComboBox<String> cmbFilterStatus;
     private javax.swing.JComboBox cmbRoomType;
     private javax.swing.JLabel jLabel1;
     private javax.swing.JLabel jLabel10;

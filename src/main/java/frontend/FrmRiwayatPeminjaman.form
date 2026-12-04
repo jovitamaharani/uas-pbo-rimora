@@ -23,11 +23,11 @@
                   <Group type="102" attributes="0">
                       <Component id="txtCari" pref="220" max="32767" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
+                      <Component id="cmbFilterTanggal" min="-2" pref="130" max="-2" attributes="0"/>
+                      <EmptySpace max="-2" attributes="0"/>
                       <Component id="cmbFilterRuang" min="-2" pref="130" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
-                      <Component id="cmbFilterStatus" min="-2" pref="115" max="-2" attributes="0"/>
-                      <EmptySpace max="-2" attributes="0"/>
-                      <Component id="btnCari" min="-2" pref="72" max="-2" attributes="0"/>
+                      <Component id="btnCari" min="-2" pref="65" max="-2" attributes="0"/>
                       <EmptySpace max="-2" attributes="0"/>
                       <Component id="btnRefresh" min="-2" max="-2" attributes="0"/>
                   </Group>
@@ -42,8 +42,8 @@
               <EmptySpace min="-2" pref="18" max="-2" attributes="0"/>
               <Group type="103" groupAlignment="3" attributes="0">
                   <Component id="txtCari" alignment="3" min="-2" max="-2" attributes="0"/>
+                  <Component id="cmbFilterTanggal" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="cmbFilterRuang" alignment="3" min="-2" max="-2" attributes="0"/>
-                  <Component id="cmbFilterStatus" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="btnCari" alignment="3" min="-2" max="-2" attributes="0"/>
                   <Component id="btnRefresh" alignment="3" min="-2" max="-2" attributes="0"/>
               </Group>
@@ -60,6 +60,21 @@
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="txtCariActionPerformed"/>
       </Events>
     </Component>
+    <Component class="javax.swing.JComboBox" name="cmbFilterTanggal">
+      <Properties>
+        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
+          <StringArray count="1">
+            <StringItem index="0" value="Semua Tanggal"/>
+          </StringArray>
+        </Property>
+      </Properties>
+      <AuxValues>
+        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
+      </AuxValues>
+      <Events>
+        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbFilterTanggalActionPerformed"/>
+      </Events>
+    </Component>
     <Component class="javax.swing.JComboBox" name="cmbFilterRuang">
       <Properties>
         <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
@@ -73,23 +88,6 @@
       </AuxValues>
       <Events>
         <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbFilterRuangActionPerformed"/>
-      </Events>
-    </Component>
-    <Component class="javax.swing.JComboBox" name="cmbFilterStatus">
-      <Properties>
-        <Property name="model" type="javax.swing.ComboBoxModel" editor="org.netbeans.modules.form.editors2.ComboBoxModelEditor">
-          <StringArray count="3">
-            <StringItem index="0" value="Semua Status"/>
-            <StringItem index="1" value="Terpakai"/>
-            <StringItem index="2" value="Selesai"/>
-          </StringArray>
-        </Property>
-      </Properties>
-      <AuxValues>
-        <AuxValue name="JavaCodeGenerator_TypeParameters" type="java.lang.String" value="&lt;String&gt;"/>
-      </AuxValues>
-      <Events>
-        <EventHandler event="actionPerformed" listener="java.awt.event.ActionListener" parameters="java.awt.event.ActionEvent" handler="cmbFilterStatusActionPerformed"/>
       </Events>
     </Component>
     <Component class="javax.swing.JButton" name="btnCari">
@@ -118,7 +116,8 @@
         <Component class="javax.swing.JTable" name="tblRiwayat">
           <Properties>
             <Property name="model" type="javax.swing.table.TableModel" editor="org.netbeans.modules.form.editors2.TableModelEditor">
-              <Table columnCount="5" rowCount="4">
+              <Table columnCount="6" rowCount="4">
+                <Column editable="true" title="Tanggal Dipinjam" type="java.lang.Object"/>
                 <Column editable="true" title="Waktu Pengajuan" type="java.lang.Object"/>
                 <Column editable="true" title="Ruang" type="java.lang.Object"/>
                 <Column editable="true" title="Peminjam" type="java.lang.Object"/>
