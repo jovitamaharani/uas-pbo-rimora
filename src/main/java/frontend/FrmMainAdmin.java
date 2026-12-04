@@ -11,6 +11,8 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     private javax.swing.JPanel pnlDashboard;
     private frontend.FrmRole frmRole;
     private frontend.FrmUser frmUser;
+    private frontend.FrmJurnalActivity1 frmJurnal;
+    private frontend.FrmRingkasan frmRingkasan;
     private frontend.FrmDosen frmDosen;
     private frontend.FrmMataKuliah frmMataKuliah;
     private frontend.FrmAcademicYear frmAcademicYear;
@@ -458,96 +460,100 @@ public class FrmMainAdmin extends javax.swing.JFrame {
     }//GEN-LAST:event_btnRuangActionPerformed
 
     private void btnRingkasanActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnRingkasanActionPerformed
+        contentLayout.show(pnlContent, "RINGKASAN");
         setActiveSidebarButton(btnRingkasan);
-        showUnassignedModuleInfo("Ringkasan");
     }//GEN-LAST:event_btnRingkasanActionPerformed
 
     private void btnJurnalActionPerformed(java.awt.event.ActionEvent evt) {//GEN-FIRST:event_btnJurnalActionPerformed
         setActiveSidebarButton(btnJurnal);
-        showUnassignedModuleInfo("Jurnal Activity");
+        contentLayout.show(pnlContent, "JURNAL");
+        pnlContent.revalidate();
+        pnlContent.repaint();
     }//GEN-LAST:event_btnJurnalActionPerformed
 
-        /**
-         * @param args the command line arguments
-         */
-        public static void main(String args[]) {
-            /* Set the Nimbus look and feel */
-            //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
-            /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
+    /**
+     * @param args the command line arguments
+     */
+    public static void main(String args[]) {
+        /* Set the Nimbus look and feel */
+        //<editor-fold defaultstate="collapsed" desc=" Look and feel setting code (optional) ">
+        /* If Nimbus (introduced in Java SE 6) is not available, stay with the default look and feel.
          * For details see http://download.oracle.com/javase/tutorial/uiswing/lookandfeel/plaf.html 
-             */
-            try {
-                for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
-                    if ("Nimbus".equals(info.getName())) {
-                        javax.swing.UIManager.setLookAndFeel(info.getClassName());
-                        break;
-                    }
+         */
+        try {
+            for (javax.swing.UIManager.LookAndFeelInfo info : javax.swing.UIManager.getInstalledLookAndFeels()) {
+                if ("Nimbus".equals(info.getName())) {
+                    javax.swing.UIManager.setLookAndFeel(info.getClassName());
+                    break;
                 }
-            } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
-                logger.log(java.util.logging.Level.SEVERE, null, ex);
             }
-            //</editor-fold>
+        } catch (ReflectiveOperationException | javax.swing.UnsupportedLookAndFeelException ex) {
+            logger.log(java.util.logging.Level.SEVERE, null, ex);
+        }
+        //</editor-fold>
 
-            /* Create and display the form */
-            try {
-                com.formdev.flatlaf.FlatLightLaf.setup();
-            } catch (Exception ex) {
-                ex.printStackTrace();
-            }
-
-            java.awt.EventQueue.invokeLater(() -> {
-                new FrmMainAdmin().setVisible(true);
-            });
+        /* Create and display the form */
+        try {
+            com.formdev.flatlaf.FlatLightLaf.setup();
+        } catch (Exception ex) {
+            ex.printStackTrace();
         }
 
-        private void initNavigationAndStyle() {
-            pnlDashboard = new javax.swing.JPanel(new java.awt.BorderLayout());
-            pnlDashboard.setOpaque(false);
+        java.awt.EventQueue.invokeLater(() -> {
+            new FrmMainAdmin().setVisible(true);
+        });
+    }
 
-            java.awt.Component[] existing = pnlContent.getComponents();
-            pnlContent.removeAll();
+    private void initNavigationAndStyle() {
+        pnlDashboard = new javax.swing.JPanel(new java.awt.BorderLayout());
+        pnlDashboard.setOpaque(false);
 
-            javax.swing.JPanel rawDashboard = new javax.swing.JPanel(new java.awt.BorderLayout(0, 12));
-            rawDashboard.setOpaque(false);
-            rawDashboard.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 16, 12, 16));
+        java.awt.Component[] existing = pnlContent.getComponents();
+        pnlContent.removeAll();
 
-            javax.swing.JPanel topPanel = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 16, 0));
-            topPanel.setOpaque(false);
-            if (pnlCardRole != null) {
-                topPanel.add(pnlCardRole);
+        javax.swing.JPanel rawDashboard = new javax.swing.JPanel(new java.awt.BorderLayout(0, 12));
+        rawDashboard.setOpaque(false);
+        rawDashboard.setBorder(javax.swing.BorderFactory.createEmptyBorder(12, 16, 12, 16));
+
+        javax.swing.JPanel topPanel = new javax.swing.JPanel(new java.awt.FlowLayout(java.awt.FlowLayout.LEFT, 16, 0));
+        topPanel.setOpaque(false);
+        if (pnlCardRole != null) {
+            topPanel.add(pnlCardRole);
+        }
+        if (pnlCardUser != null) {
+            topPanel.add(pnlCardUser);
+        }
+
+        javax.swing.JPanel headerAndCards = new javax.swing.JPanel(new java.awt.BorderLayout(0, 10));
+        headerAndCards.setOpaque(false);
+        if (jLabel5 != null) {
+            headerAndCards.add(jLabel5, java.awt.BorderLayout.NORTH);
+        }
+        headerAndCards.add(topPanel, java.awt.BorderLayout.CENTER);
+
+        rawDashboard.add(headerAndCards, java.awt.BorderLayout.NORTH);
+
+        if (spRingkasan != null) {
+            rawDashboard.add(spRingkasan, java.awt.BorderLayout.CENTER);
+        }
+
+        for (java.awt.Component c : existing) {
+            if (c != jLabel5 && c != pnlCardRole && c != pnlCardUser && c != spRingkasan) {
+                rawDashboard.add(c);
             }
-            if (pnlCardUser != null) {
-                topPanel.add(pnlCardUser);
-            }
+        }
 
-            javax.swing.JPanel headerAndCards = new javax.swing.JPanel(new java.awt.BorderLayout(0, 10));
-            headerAndCards.setOpaque(false);
-            if (jLabel5 != null) {
-                headerAndCards.add(jLabel5, java.awt.BorderLayout.NORTH);
-            }
-            headerAndCards.add(topPanel, java.awt.BorderLayout.CENTER);
+        pnlDashboard.add(rawDashboard, java.awt.BorderLayout.CENTER);
 
-            rawDashboard.add(headerAndCards, java.awt.BorderLayout.NORTH);
+        contentLayout = new java.awt.CardLayout();
+        pnlContent.setLayout(contentLayout);
+        pnlContent.add(pnlDashboard, "DASHBOARD");
 
-            if (spRingkasan != null) {
-                rawDashboard.add(spRingkasan, java.awt.BorderLayout.CENTER);
-            }
+        frmRole = new frontend.FrmRole();
+        pnlContent.add(frmRole, "ROLE");
 
-            for (java.awt.Component c : existing) {
-                if (c != jLabel5 && c != pnlCardRole && c != pnlCardUser && c != spRingkasan) {
-                    rawDashboard.add(c);
-                }
-            }
-
-            pnlDashboard.add(rawDashboard, java.awt.BorderLayout.CENTER);
-
-            contentLayout = new java.awt.CardLayout();
-            pnlContent.setLayout(contentLayout);
-            pnlContent.add(pnlDashboard, "DASHBOARD");
-
-            frmRole = new frontend.FrmRole();
-            pnlContent.add(frmRole, "ROLE");
-
+        frmUser = new frontend.FrmUser();
+        pnlContent.add(frmUser, "USER");
             frmUser = new frontend.FrmUser();
             pnlContent.add(frmUser, "USER");
             
@@ -560,148 +566,155 @@ public class FrmMainAdmin extends javax.swing.JFrame {
             frmAcademicYear = new frontend.FrmAcademicYear();
             pnlContent.add(frmAcademicYear, "TAHUN_PELAJARAN");
 
-            // tambahkan navigasi halaman lain disini
-            initSidebarButtons(
-                    btnDashboard, btnRole, btnUser,
-                    btnDosen, btnMatkul, btnTahunPelajaran, btnKelas, btnJadwal,
-                    btnRuang, btnPeminjaman,
-                    btnJurnal, btnRingkasan
-            );
+        frmJurnal = new frontend.FrmJurnalActivity1();
+        pnlContent.add(frmJurnal, "JURNAL");
 
-            styleStatCard(pnlCardRole, lblTotalRole, lblCountRole);
-            styleStatCard(pnlCardUser, lblTotalUser, lblCountUser);
+        frmRingkasan = new frontend.FrmRingkasan();
+        pnlContent.add(frmRingkasan, "RINGKASAN");
 
-            contentLayout.show(pnlContent, "DASHBOARD");
-            setActiveSidebarButton(btnDashboard);
+        // tambahkan navigasi halaman lain disini
+        initSidebarButtons(
+                btnDashboard, btnRole, btnUser,
+                btnDosen, btnMatkul, btnTahunPelajaran, btnKelas, btnJadwal,
+                btnRuang, btnPeminjaman,
+                btnJurnal, btnRingkasan
+        );
+
+        styleStatCard(pnlCardRole, lblTotalRole, lblCountRole);
+        styleStatCard(pnlCardUser, lblTotalUser, lblCountUser);
+
+        contentLayout.show(pnlContent, "DASHBOARD");
+        setActiveSidebarButton(btnDashboard);
+    }
+
+    private void initSidebarButtons(javax.swing.JButton... buttons) {
+        int targetWidth = (btnPeminjaman != null && btnPeminjaman.getPreferredSize().width > 0)
+                ? btnPeminjaman.getPreferredSize().width
+                : 155;
+
+        for (javax.swing.JButton btn : buttons) {
+            if (btn == null) {
+                continue;
+            }
+            sidebarButtons.add(btn);
+            java.awt.Dimension size = new java.awt.Dimension(targetWidth, 32);
+            btn.setFocusPainted(false);
+            btn.setBorderPainted(true);
+            btn.setBorder(inactiveBtnBorder);
+            btn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
+            btn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
+            btn.putClientProperty("JComponent.roundRect", true);
+            btn.setPreferredSize(size);
+            btn.setMinimumSize(size);
         }
+    }
 
-        private void initSidebarButtons(javax.swing.JButton... buttons) {
-            int targetWidth = (btnPeminjaman != null && btnPeminjaman.getPreferredSize().width > 0)
-                    ? btnPeminjaman.getPreferredSize().width
-                    : 155;
+    private void styleStatCard(javax.swing.JPanel card, javax.swing.JLabel titleLabel, javax.swing.JLabel countLabel) {
+        if (card != null) {
+            card.removeAll();
+            card.setLayout(new javax.swing.BoxLayout(card, javax.swing.BoxLayout.Y_AXIS));
+            card.setBackground(java.awt.Color.WHITE);
+            card.setPreferredSize(new java.awt.Dimension(155, 76));
+            card.setMinimumSize(new java.awt.Dimension(155, 76));
+            card.setMaximumSize(new java.awt.Dimension(155, 76));
+            card.setBorder(javax.swing.BorderFactory.createCompoundBorder(
+                    javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240), 1, true),
+                    javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12)
+            ));
 
-            for (javax.swing.JButton btn : buttons) {
-                if (btn == null) {
-                    continue;
+            if (titleLabel != null) {
+                titleLabel.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+                titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+                titleLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
+                titleLabel.setForeground(new java.awt.Color(100, 116, 139));
+                card.add(titleLabel);
+            }
+
+            card.add(javax.swing.Box.createVerticalStrut(4));
+
+            if (countLabel != null) {
+                countLabel.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
+                countLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
+                countLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
+                countLabel.setForeground(new java.awt.Color(15, 23, 42));
+                card.add(countLabel);
+            }
+
+            card.revalidate();
+            card.repaint();
+        }
+    }
+
+    private void setActiveSidebarButton(javax.swing.JButton activeBtn) {
+        for (javax.swing.JButton btn : sidebarButtons) {
+            boolean selected = (btn == activeBtn);
+            btn.setBackground(selected ? activeBg : sidebarBg);
+            btn.setForeground(selected ? activeFg : normalFg);
+            btn.setBorder(selected ? activeBtnBorder : inactiveBtnBorder);
+            btn.setFont(new java.awt.Font(
+                    "Segoe UI",
+                    selected ? java.awt.Font.BOLD : java.awt.Font.PLAIN,
+                    13
+            ));
+        }
+    }
+
+    private void loadDashboardSummary() {
+        try {
+            java.util.List<backend.model.Role> roles = roleService.getAllRoles();
+            java.util.List<backend.model.User> users = userService.getAllUsers();
+
+            lblCountRole.setText(String.valueOf(roles.size()));
+            lblCountUser.setText(String.valueOf(users.size()));
+
+            javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(
+                    new Object[]{"No", "Nama", "Email", "Role"}, 0
+            ) {
+                @Override
+                public boolean isCellEditable(int row, int column) {
+                    return false;
                 }
-                sidebarButtons.add(btn);
-                java.awt.Dimension size = new java.awt.Dimension(targetWidth, 32);
-                btn.setFocusPainted(false);
-                btn.setBorderPainted(true);
-                btn.setBorder(inactiveBtnBorder);
-                btn.setHorizontalAlignment(javax.swing.SwingConstants.LEFT);
-                btn.setCursor(new java.awt.Cursor(java.awt.Cursor.HAND_CURSOR));
-                btn.putClientProperty("JComponent.roundRect", true);
-                btn.setPreferredSize(size);
-                btn.setMinimumSize(size);
+            };
+
+            int no = 1;
+            for (backend.model.User u : users) {
+                String roleText = (u.getRoleName() != null && !u.getRoleName().isBlank())
+                        ? u.getRoleName()
+                        : (u.getRoleId() != null ? u.getRoleId().toString() : "-");
+                model.addRow(new Object[]{no++, u.getName(), u.getEmail(), roleText});
             }
-        }
-
-        private void styleStatCard(javax.swing.JPanel card, javax.swing.JLabel titleLabel, javax.swing.JLabel countLabel) {
-            if (card != null) {
-                card.removeAll();
-                card.setLayout(new javax.swing.BoxLayout(card, javax.swing.BoxLayout.Y_AXIS));
-                card.setBackground(java.awt.Color.WHITE);
-                card.setPreferredSize(new java.awt.Dimension(155, 76));
-                card.setMinimumSize(new java.awt.Dimension(155, 76));
-                card.setMaximumSize(new java.awt.Dimension(155, 76));
-                card.setBorder(javax.swing.BorderFactory.createCompoundBorder(
-                        javax.swing.BorderFactory.createLineBorder(new java.awt.Color(226, 232, 240), 1, true),
-                        javax.swing.BorderFactory.createEmptyBorder(10, 12, 10, 12)
-                ));
-
-                if (titleLabel != null) {
-                    titleLabel.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
-                    titleLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-                    titleLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.PLAIN, 12));
-                    titleLabel.setForeground(new java.awt.Color(100, 116, 139));
-                    card.add(titleLabel);
-                }
-
-                card.add(javax.swing.Box.createVerticalStrut(4));
-
-                if (countLabel != null) {
-                    countLabel.setAlignmentX(java.awt.Component.CENTER_ALIGNMENT);
-                    countLabel.setHorizontalAlignment(javax.swing.SwingConstants.CENTER);
-                    countLabel.setFont(new java.awt.Font("Segoe UI", java.awt.Font.BOLD, 22));
-                    countLabel.setForeground(new java.awt.Color(15, 23, 42));
-                    card.add(countLabel);
-                }
-
-                card.revalidate();
-                card.repaint();
-            }
-        }
-
-        private void setActiveSidebarButton(javax.swing.JButton activeBtn) {
-            for (javax.swing.JButton btn : sidebarButtons) {
-                boolean selected = (btn == activeBtn);
-                btn.setBackground(selected ? activeBg : sidebarBg);
-                btn.setForeground(selected ? activeFg : normalFg);
-                btn.setBorder(selected ? activeBtnBorder : inactiveBtnBorder);
-                btn.setFont(new java.awt.Font(
-                        "Segoe UI",
-                        selected ? java.awt.Font.BOLD : java.awt.Font.PLAIN,
-                        13
-                ));
-            }
-        }
-
-        private void loadDashboardSummary() {
-            try {
-                java.util.List<backend.model.Role> roles = roleService.getAllRoles();
-                java.util.List<backend.model.User> users = userService.getAllUsers();
-
-                lblCountRole.setText(String.valueOf(roles.size()));
-                lblCountUser.setText(String.valueOf(users.size()));
-
-                javax.swing.table.DefaultTableModel model = new javax.swing.table.DefaultTableModel(
-                        new Object[]{"No", "Nama", "Email", "Role"}, 0
-                ) {
-                    @Override
-                    public boolean isCellEditable(int row, int column) {
-                        return false;
-                    }
-                };
-
-                int no = 1;
-                for (backend.model.User u : users) {
-                    String roleText = (u.getRoleName() != null && !u.getRoleName().isBlank())
-                            ? u.getRoleName()
-                            : (u.getRoleId() != null ? u.getRoleId().toString() : "-");
-                    model.addRow(new Object[]{no++, u.getName(), u.getEmail(), roleText});
-                }
-                tblRingkasan.setModel(model);
-            } catch (java.sql.SQLException ex) {
-                lblCountRole.setText("-");
-                lblCountUser.setText("-");
-                javax.swing.JOptionPane.showMessageDialog(
-                        this,
-                        "Gagal memuat ringkasan: " + ex.getMessage(),
-                        "Error Database",
-                        javax.swing.JOptionPane.ERROR_MESSAGE
-                );
-            }
-            tblRingkasan.setRowHeight(26);
-            if (tblRingkasan.getColumnModel().getColumnCount() >= 4) {
-                javax.swing.table.TableColumn colNo = tblRingkasan.getColumnModel().getColumn(0);
-                colNo.setMinWidth(45);
-                colNo.setPreferredWidth(50);
-                colNo.setMaxWidth(60);
-
-                javax.swing.table.TableColumn colEmail = tblRingkasan.getColumnModel().getColumn(2);
-                colEmail.setPreferredWidth(180);
-            }
-        }
-
-        private void showUnassignedModuleInfo(String namaModul) {
+            tblRingkasan.setModel(model);
+        } catch (java.sql.SQLException ex) {
+            lblCountRole.setText("-");
+            lblCountUser.setText("-");
             javax.swing.JOptionPane.showMessageDialog(
                     this,
-                    "Modul \"" + namaModul + "\" dikerjakan pada bagian modul terpisah.",
-                    "Informasi Modul",
-                    javax.swing.JOptionPane.INFORMATION_MESSAGE
+                    "Gagal memuat ringkasan: " + ex.getMessage(),
+                    "Error Database",
+                    javax.swing.JOptionPane.ERROR_MESSAGE
             );
         }
+        tblRingkasan.setRowHeight(26);
+        if (tblRingkasan.getColumnModel().getColumnCount() >= 4) {
+            javax.swing.table.TableColumn colNo = tblRingkasan.getColumnModel().getColumn(0);
+            colNo.setMinWidth(45);
+            colNo.setPreferredWidth(50);
+            colNo.setMaxWidth(60);
+
+            javax.swing.table.TableColumn colEmail = tblRingkasan.getColumnModel().getColumn(2);
+            colEmail.setPreferredWidth(180);
+        }
+    }
+
+    private void showUnassignedModuleInfo(String namaModul) {
+        javax.swing.JOptionPane.showMessageDialog(
+                this,
+                "Modul \"" + namaModul + "\" dikerjakan pada bagian modul terpisah.",
+                "Informasi Modul",
+                javax.swing.JOptionPane.INFORMATION_MESSAGE
+        );
+    }
+
         
     // Variables declaration - do not modify//GEN-BEGIN:variables
     private javax.swing.JButton btnDashboard;
